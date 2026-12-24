@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
@@ -77,7 +78,8 @@ const IndexHtmlFallback = () => {
 
 export const App = () => {
   return (
-    <BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
       <ThemeProvider>
         <LanguageProvider>
           <AuthProvider>
@@ -183,7 +185,8 @@ export const App = () => {
           </AuthProvider>
         </LanguageProvider>
       </ThemeProvider>
-    </BrowserRouter>
+      </BrowserRouter>
+    </MotionConfig>
   );
 };
 

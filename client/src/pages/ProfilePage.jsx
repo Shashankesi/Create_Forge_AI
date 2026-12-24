@@ -1,11 +1,21 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Avatar } from '../components/common/Avatar';
-import { Input } from '../components/common/Input';
 import { Button } from '../components/common/Button';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
-import { Lock, Mail, User as UserIcon, Calendar, CheckCircle2, AlertCircle, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import {
+  CheckCircle2,
+  AlertCircle,
+  Eye,
+  EyeOff,
+  ShieldCheck,
+  LogOut,
+  User as UserIcon,
+  Mail,
+  Calendar,
+} from 'lucide-react';
 
 export const ProfilePage = () => {
   const { user, changePassword, logout } = useAuth();
@@ -32,11 +42,11 @@ export const ProfilePage = () => {
 
   const strength = calculatePasswordStrength(newPassword);
 
-  const getStrengthLabel = (s) => {
-    if (s <= 25) return { label: 'Weak', color: 'bg-red-500 text-red-500' };
-    if (s <= 50) return { label: 'Fair', color: 'bg-amber-500 text-amber-500' };
-    if (s <= 75) return { label: 'Good', color: 'bg-indigo-500 text-indigo-500' };
-    return { label: 'Strong', color: 'bg-emerald-500 text-emerald-500' };
+  const getStrengthMeta = (s) => {
+    if (s <= 25) return { label: 'Weak', bar: 'bg-rose-500', text: 'text-rose-500' };
+    if (s <= 50) return { label: 'Fair', bar: 'bg-amber-500', text: 'text-amber-500' };
+    if (s <= 75) return { label: 'Good', bar: 'bg-[#6955E8]', text: 'text-[#6955E8] dark:text-[#C4B5FD]' };
+    return { label: 'Strong', bar: 'bg-emerald-500', text: 'text-emerald-600 dark:text-emerald-400' };
   };
 
   const handlePasswordSubmit = async (e) => {
@@ -68,83 +78,112 @@ export const ProfilePage = () => {
     }
   };
 
+  const strengthMeta = getStrengthMeta(strength);
+
   return (
-    <div className="max-w-3xl space-y-8 animate-in fade-in duration-200">
+    <div className="max-w-4xl space-y-6 pb-10">
       {/* Header */}
-      <div className="pb-4 border-b border-slate-200 dark:border-slate-800">
-        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white font-['Outfit']">
-          {t('profileTitle')}
-        </h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          {t('profileSubtitle')}
-        </p>
+      <div className="pb-4 border-b border-[#6955E8]/15 dark:border-[#C4B5FD]/15 flex items-center gap-3">
+        <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#6955E8] to-[#27205C] text-white flex items-center justify-center shadow-[0_8px_20px_-6px_rgba(105,85,232,0.55)] shrink-0">
+          <UserIcon className="w-5 h-5" />
+        </div>
+        <div>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#11152B] dark:text-white font-display">
+            {t('profileTitle')}
+          </h2>
+          <p className="text-xs text-[#433D6B] dark:text-[#C7C4E2]">
+            {t('profileSubtitle')}
+          </p>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* User Card */}
-        <div className="app-card p-6 text-center space-y-4 shadow-xs">
-          <Avatar name={user?.name || 'User'} size="xl" className="mx-auto" />
-          <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white font-['Outfit']">
-              {user?.name || 'User'}
-            </h3>
-            <p className="text-xs text-slate-500">{user?.email}</p>
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+        {/* Identity Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="md:col-span-4 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#11152B] via-[#27205C] to-[#6955E8] text-white p-6 text-center flex flex-col justify-between gap-6 shadow-[0_20px_48px_-16px_rgba(39,32,92,0.5)] border border-[#C4B5FD]/25"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-12 -right-10 w-36 h-36 rounded-full bg-[#67E8F9]/25 blur-2xl"
+          />
+          <div className="relative z-10 space-y-4 pt-2">
+            <div className="inline-block rounded-full p-1 bg-gradient-to-br from-[#67E8F9] via-[#C4B5FD] to-[#F5D0FE] shadow-lg">
+              <Avatar name={user?.name || 'User'} size="xl" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-white font-display">
+                {user?.name || 'User'}
+              </h3>
+              <p className="text-xs text-[#DCE5FF]/80 truncate mt-0.5">{user?.email}</p>
+            </div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[11px] font-semibold text-emerald-200">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              Verified Active
+            </div>
           </div>
 
-          <div className="pt-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={logout}
-              className="w-full"
-            >
-              {t('navLogout')}
-            </Button>
-          </div>
-        </div>
+          <button
+            onClick={logout}
+            className="relative z-10 w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-all"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>{t('navLogout')}</span>
+          </button>
+        </motion.div>
 
-        {/* Details & Password Update */}
-        <div className="md:col-span-2 space-y-6">
+        {/* Details & Security */}
+        <div className="md:col-span-8 space-y-6">
           {/* Account Information */}
-          <div className="app-card p-6 space-y-4 shadow-xs">
-            <h4 className="text-sm font-bold text-slate-900 dark:text-white font-['Outfit'] border-b border-slate-100 dark:border-slate-800 pb-2">
+          <div className="glass-panel rounded-3xl p-6 space-y-4">
+            <h4 className="text-sm font-bold text-[#11152B] dark:text-white font-display pb-3 border-b border-[#6955E8]/12 dark:border-[#C4B5FD]/12">
               {t('accountInfo')}
             </h4>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                <span className="text-slate-400 font-medium block text-[11px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+              <div className="p-3.5 rounded-2xl bg-[#F4F1FF]/80 dark:bg-[#11152B]/60 border border-[#6955E8]/12 dark:border-[#C4B5FD]/15 space-y-1">
+                <span className="flex items-center gap-1.5 text-[#76709C] dark:text-[#8B8FB8] text-[11px] font-medium">
+                  <UserIcon className="w-3.5 h-3.5 text-[#6955E8] dark:text-[#C4B5FD]" />
                   {t('fullName')}
                 </span>
-                <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                <span className="text-sm font-bold text-[#11152B] dark:text-white block">
                   {user?.name || 'N/A'}
                 </span>
               </div>
 
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                <span className="text-slate-400 font-medium block text-[11px]">
+              <div className="p-3.5 rounded-2xl bg-[#F4F1FF]/80 dark:bg-[#11152B]/60 border border-[#6955E8]/12 dark:border-[#C4B5FD]/15 space-y-1">
+                <span className="flex items-center gap-1.5 text-[#76709C] dark:text-[#8B8FB8] text-[11px] font-medium">
+                  <Mail className="w-3.5 h-3.5 text-[#6955E8] dark:text-[#C4B5FD]" />
                   {t('emailAddress')}
                 </span>
-                <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate block">
+                <span className="text-sm font-bold text-[#11152B] dark:text-white truncate block">
                   {user?.email || 'N/A'}
                 </span>
               </div>
 
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                <span className="text-slate-400 font-medium block text-[11px]">
+              <div className="p-3.5 rounded-2xl bg-[#F4F1FF]/80 dark:bg-[#11152B]/60 border border-[#6955E8]/12 dark:border-[#C4B5FD]/15 space-y-1">
+                <span className="flex items-center gap-1.5 text-[#76709C] dark:text-[#8B8FB8] text-[11px] font-medium">
+                  <Calendar className="w-3.5 h-3.5 text-[#6955E8] dark:text-[#C4B5FD]" />
                   Member Since
                 </span>
-                <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-                  {user?.createdAt ? new Date(user.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : 'Recent'}
+                <span className="text-sm font-bold text-[#11152B] dark:text-white block">
+                  {user?.createdAt
+                    ? new Date(user.createdAt).toLocaleDateString(undefined, {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                      })
+                    : 'Recent'}
                 </span>
               </div>
 
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                <span className="text-slate-400 font-medium block text-[11px]">
+              <div className="p-3.5 rounded-2xl bg-[#F4F1FF]/80 dark:bg-[#11152B]/60 border border-[#6955E8]/12 dark:border-[#C4B5FD]/15 space-y-1">
+                <span className="text-[#76709C] dark:text-[#8B8FB8] text-[11px] font-medium block">
                   Account Status
                 </span>
-                <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4" />
                   Verified Active
                 </span>
               </div>
@@ -152,36 +191,36 @@ export const ProfilePage = () => {
           </div>
 
           {/* Change Password */}
-          <div className="app-card p-6 space-y-4 shadow-xs">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white font-['Outfit']">
+          <div className="glass-panel rounded-3xl p-6 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#6955E8]/12 dark:border-[#C4B5FD]/12">
+              <h4 className="text-sm font-bold text-[#11152B] dark:text-white font-display">
                 {t('changePasswordTitle')}
               </h4>
-              <span className="text-[11px] text-slate-400 flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+              <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                <ShieldCheck className="w-3.5 h-3.5" />
                 Encrypted
               </span>
             </div>
 
             {pwdError && (
-              <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-200 text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{pwdError}</span>
               </div>
             )}
 
-            <form onSubmit={handlePasswordSubmit} className="space-y-3">
-              <div className="space-y-1">
+            <form onSubmit={handlePasswordSubmit} className="space-y-3.5">
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label className="block text-xs font-semibold text-[#27205C] dark:text-[#C4B5FD]">
                     {t('currentPassword')}
                   </label>
                   <button
                     type="button"
-                    onClick={() => setShowCurrent(!showCurrent)}
-                    className="text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    onClick={() => setShowCurrent((prev) => !prev)}
+                    className="text-[#76709C] hover:text-[#6955E8] dark:hover:text-[#67E8F9]"
                   >
-                    {showCurrent ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                    {showCurrent ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
                 </div>
                 <input
@@ -189,22 +228,22 @@ export const ProfilePage = () => {
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-xs"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white/90 dark:bg-[#11152B]/80 border border-[#6955E8]/20 dark:border-[#C4B5FD]/25 rounded-xl text-[#11152B] dark:text-white placeholder-[#76709C]/70 focus:outline-none focus:ring-2 focus:ring-[#6955E8]/35 focus:border-[#6955E8] transition-all"
                   required
                 />
               </div>
 
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label className="block text-xs font-semibold text-[#27205C] dark:text-[#C4B5FD]">
                     {t('newPassword')}
                   </label>
                   <button
                     type="button"
-                    onClick={() => setShowNew(!showNew)}
-                    className="text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    onClick={() => setShowNew((prev) => !prev)}
+                    className="text-[#76709C] hover:text-[#6955E8] dark:hover:text-[#67E8F9]"
                   >
-                    {showNew ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                    {showNew ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
                 </div>
                 <input
@@ -212,26 +251,27 @@ export const ProfilePage = () => {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Minimum 6 characters"
-                  className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-xs"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white/90 dark:bg-[#11152B]/80 border border-[#6955E8]/20 dark:border-[#C4B5FD]/25 rounded-xl text-[#11152B] dark:text-white placeholder-[#76709C]/70 focus:outline-none focus:ring-2 focus:ring-[#6955E8]/35 focus:border-[#6955E8] transition-all"
                   required
                 />
                 {newPassword && (
                   <div className="space-y-1 pt-1">
-                    <div className="h-1 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                      <div
-                        className={`h-full transition-all duration-300 ${getStrengthLabel(strength).color.split(' ')[0]}`}
-                        style={{ width: `${strength}%` }}
+                    <div className="h-1.5 w-full bg-[#DCE5FF]/70 dark:bg-[#11152B] rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: `${strength}%` }}
+                        className={`h-full rounded-full ${strengthMeta.bar}`}
                       />
                     </div>
-                    <span className="text-[10px] text-slate-400">
-                      Strength: {getStrengthLabel(strength).label}
+                    <span className={`text-[11px] font-semibold ${strengthMeta.text}`}>
+                      Strength: {strengthMeta.label}
                     </span>
                   </div>
                 )}
               </div>
 
-              <div className="space-y-1">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-[#27205C] dark:text-[#C4B5FD]">
                   {t('confirmNewPassword')}
                 </label>
                 <input
@@ -239,17 +279,13 @@ export const ProfilePage = () => {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Repeat new password"
-                  className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 shadow-xs"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white/90 dark:bg-[#11152B]/80 border border-[#6955E8]/20 dark:border-[#C4B5FD]/25 rounded-xl text-[#11152B] dark:text-white placeholder-[#76709C]/70 focus:outline-none focus:ring-2 focus:ring-[#6955E8]/35 focus:border-[#6955E8] transition-all"
                   required
                 />
               </div>
 
               <div className="pt-2">
-                <Button
-                  type="submit"
-                  size="sm"
-                  loading={loading}
-                >
+                <Button type="submit" size="sm" loading={loading}>
                   {t('updatePasswordBtn')}
                 </Button>
               </div>

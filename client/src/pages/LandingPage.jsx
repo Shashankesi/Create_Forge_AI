@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   FileText,
   Heading,
@@ -7,439 +8,434 @@ import {
   Layers,
   ArrowRight,
   Sparkles,
+  Wand2,
+  Compass,
   CheckCircle2,
-  FolderLock,
-  History,
-  Zap,
-  Sliders,
 } from 'lucide-react';
 import { Button } from '../components/common/Button';
-import { CreateForgeCore } from '../components/home/CreateForgeCore';
+import { IllustrationFrame } from '../components/common/IllustrationFrame';
+import {
+  Reveal,
+  StaggerContainer,
+  StaggerItem,
+  FloatingElement,
+  TiltCard,
+  AmbientParticles,
+} from '../components/common/MotionPrimitives';
+import { StorytellingSections } from '../components/home/StorytellingSections';
+import { WorkflowTimeline } from '../components/home/WorkflowTimeline';
 import { HeroProductPreview } from '../components/home/HeroProductPreview';
-import { CampaignPipelineFlow } from '../components/home/CampaignPipelineFlow';
 import { useAuth } from '../context/AuthContext';
-import { useLanguage } from '../context/LanguageContext';
+
+const FEATURE_TOOLS = [
+  {
+    title: 'AI Article Generator',
+    desc: 'Transform any rough idea into a well-structured, publication-ready article with clean Markdown formatting and tone control.',
+    to: '/article',
+    cta: 'Explore Tool',
+    icon: FileText,
+    slot: 'featureArticle',
+    gradient: 'from-[#6D5AE6] to-[#312E81]',
+    accentText: 'text-[#6D5AE6] dark:text-[#C4B5FD]',
+    glowBg: 'from-[#6D5AE6]/14 via-[#E0E7FF]/30 to-transparent dark:from-[#6D5AE6]/20 dark:via-transparent',
+    variant: 'desk',
+  },
+  {
+    title: 'Blog Title Generator',
+    desc: 'Spark high-converting headline ideas and creative editorial hooks tailored to your niche, audience, and preferred style.',
+    to: '/titles',
+    cta: 'Explore Tool',
+    icon: Heading,
+    slot: null,
+    gradient: 'from-[#A78BFA] to-[#F5D0FE]',
+    accentText: 'text-[#5B46D9] dark:text-[#F5D0FE]',
+    glowBg: 'from-[#F5D0FE]/30 via-[#A78BFA]/12 to-transparent dark:from-[#F5D0FE]/14 dark:via-transparent',
+    variant: 'horizon',
+  },
+  {
+    title: 'AI Image Generator',
+    desc: 'Turn vivid text prompts into cohesive visual artwork across curated styles like Anime, Cinematic, Realistic, and 3D.',
+    to: '/image',
+    cta: 'Explore Tool',
+    icon: ImageIcon,
+    slot: 'featureImage',
+    gradient: 'from-[#67E8F9] to-[#6D5AE6]',
+    accentText: 'text-[#312E81] dark:text-[#67E8F9]',
+    glowBg: 'from-[#67E8F9]/22 via-[#6D5AE6]/10 to-transparent dark:from-[#67E8F9]/14 dark:via-transparent',
+    variant: 'gallery',
+  },
+  {
+    title: 'Background Remover',
+    desc: 'Cleanly isolate foreground subjects and download transparent PNG cutouts ready for covers, thumbnails, and design layouts.',
+    to: '/background-remover',
+    cta: 'Explore Tool',
+    icon: Layers,
+    slot: 'featureBgRemover',
+    gradient: 'from-[#312E81] to-[#A78BFA]',
+    accentText: 'text-[#312E81] dark:text-[#A78BFA]',
+    glowBg: 'from-[#C4B5FD]/26 via-[#E0E7FF]/18 to-transparent dark:from-[#A78BFA]/18 dark:via-transparent',
+    variant: 'desk',
+  },
+];
 
 export const LandingPage = () => {
   const { isAuthenticated } = useAuth();
-  const { t } = useLanguage();
-
-  const benefits = [
-    {
-      title: t('benefit1Title'),
-      desc: t('benefit1Desc'),
-      icon: FolderLock,
-    },
-    {
-      title: t('benefit2Title'),
-      desc: t('benefit2Desc'),
-      icon: Sliders,
-    },
-    {
-      title: t('benefit3Title'),
-      desc: t('benefit3Desc'),
-      icon: History,
-    },
-    {
-      title: t('benefit4Title'),
-      desc: t('benefit4Desc'),
-      icon: Zap,
-    },
-  ];
 
   return (
-    <div className="space-y-20 sm:space-y-28 pb-20 overflow-hidden hero-glow-bg">
-      {/* 1. Hero Section */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 text-center space-y-6">
-        {/* Eyebrow */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/60 text-xs font-semibold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">
-          <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
-          <span>{t('heroEyebrow')}</span>
-        </div>
+    <div className="relative overflow-x-clip hero-glow-bg">
+      {/* ─── 1. HERO SECTION ─── */}
+      <section className="relative pt-10 sm:pt-16 lg:pt-20 pb-16 sm:pb-24">
+        <AmbientParticles count={16} />
 
-        {/* Main Heading */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white font-['Outfit'] leading-[1.1] max-w-4xl mx-auto">
-          Turn ideas into{' '}
-          <span className="text-indigo-600 dark:text-indigo-400 underline decoration-indigo-300 dark:decoration-indigo-700 decoration-wavy decoration-from-font underline-offset-8">
-            finished work.
-          </span>
-        </h1>
+        {/* Soft ambient glowing orbs */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-[#A78BFA]/28 dark:bg-[#6D5AE6]/26 blur-[120px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-16 -right-24 w-[26rem] h-[26rem] rounded-full bg-[#67E8F9]/26 dark:bg-[#67E8F9]/14 blur-[120px]"
+        />
 
-        {/* Description */}
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          {t('heroSubtitle')}
-        </p>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
+          {/* Headline Stack */}
+          <div className="max-w-4xl mx-auto text-center space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-chip text-[11px] font-bold uppercase tracking-[0.18em] text-[#6D5AE6] dark:text-[#C4B5FD] shadow-sm"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#6D5AE6] dark:text-[#67E8F9]" />
+              <span>AI Creative Workspace</span>
+            </motion.div>
 
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          {isAuthenticated ? (
-            <Link to="/dashboard">
-              <Button size="lg" icon={ArrowRight}>
-                {t('navWorkspace')}
-              </Button>
-            </Link>
-          ) : (
-            <>
-              <Link to="/register" className="w-full sm:w-auto">
-                <Button size="lg" icon={ArrowRight} className="w-full sm:w-auto shadow-sm">
-                  {t('heroPrimaryBtn')}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display text-4xl sm:text-6xl lg:text-[4.35rem] font-extrabold tracking-tight text-[#11152B] dark:text-white leading-[1.06]"
+            >
+              Your Imagination.{' '}
+              <span className="cf-gradient-text">Powered by AI.</span>{' '}
+              Brought to Life.
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base sm:text-lg text-[#433D6B] dark:text-[#C7C4E2] max-w-2xl mx-auto leading-relaxed"
+            >
+              From your first idea to stunning content and visuals, CreateForge AI brings everything
+              you need to create, design, and publish in one intelligent workspace.
+            </motion.p>
+
+            {/* Primary CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2"
+            >
+              <Link
+                to={isAuthenticated ? '/dashboard' : '/register'}
+                className="w-full sm:w-auto"
+              >
+                <Button size="lg" icon={ArrowRight} className="w-full sm:w-auto">
+                  {isAuthenticated ? 'Open Workspace' : 'Start Creating Free'}
                 </Button>
               </Link>
               <a href="#tools" className="w-full sm:w-auto">
-                <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                  {t('heroSecondaryBtn')}
+                <Button variant="outline" size="lg" icon={Compass} iconPosition="left" className="w-full sm:w-auto">
+                  Explore AI Tools
                 </Button>
               </a>
-            </>
-          )}
-        </div>
-
-        {/* 2. 3D Creation Core & Tool Orbit */}
-        <div className="pt-4 pb-2">
-          <CreateForgeCore />
-        </div>
-
-        {/* 3. Staged Interactive Product Preview */}
-        <div className="pt-2">
-          <HeroProductPreview />
-        </div>
-
-        {/* 3.5 Autonomous Campaign Flow Pipeline */}
-        <div className="pt-10">
-          <CampaignPipelineFlow />
-        </div>
-      </section>
-
-      {/* 4. Tools Showcase Section */}
-      <section id="tools" className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-        <div className="text-center space-y-2 max-w-xl mx-auto">
-          <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white font-['Outfit']">
-            {t('toolsHeading')}
-          </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            {t('toolsSubtitle')}
-          </p>
-        </div>
-
-        {/* Asymmetrical Tool Cards Grid: 4 Flagship Experiences */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-          {/* Tool Card: Article Generator */}
-          <div className="app-card app-card-interactive p-6 flex flex-col justify-between group">
-            <div className="space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-200/60 dark:border-indigo-800/40">
-                <FileText className="w-5 h-5" />
-              </div>
-              <div className="space-y-1.5">
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-['Outfit']">
-                  Article Generator
-                </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Structured blog posts, how-to guides, thought leadership, live quality scores & inline AI editing.
-                </p>
-              </div>
-            </div>
-            <div className="pt-5">
-              <Link
-                to="/article"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform"
-              >
-                <span>Open Article Studio →</span>
-              </Link>
-            </div>
+            </motion.div>
           </div>
 
-          {/* Tool Card: Blog Titles */}
-          <div className="app-card app-card-interactive p-6 flex flex-col justify-between group">
-            <div className="space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-200/60 dark:border-purple-800/40">
-                <Heading className="w-5 h-5" />
-              </div>
-              <div className="space-y-1.5">
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-['Outfit']">
-                  Blog Title Lab
-                </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  High-converting headline angles, AI CTR estimates, and side-by-side A/B comparison.
-                </p>
-              </div>
-            </div>
-            <div className="pt-5">
-              <Link
-                to="/titles"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-600 dark:text-purple-400 group-hover:translate-x-1 transition-transform"
-              >
-                <span>Open Title Lab →</span>
-              </Link>
-            </div>
-          </div>
+          {/* Centerpiece Illustrated Canvas + Floating AI Feature Cards */}
+          <motion.div
+            initial={{ opacity: 0, y: 28, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.85, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="relative max-w-5xl mx-auto"
+          >
+            <IllustrationFrame
+              slot="hero"
+              variant="horizon"
+              priority
+              className="border-[#6D5AE6]/25 dark:border-[#A78BFA]/30"
+            />
 
-          {/* Tool Card: Image Generator */}
-          <div className="app-card app-card-interactive p-6 flex flex-col justify-between group">
-            <div className="space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-200/60 dark:border-blue-800/40">
-                <ImageIcon className="w-5 h-5" />
-              </div>
-              <div className="space-y-1.5">
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-['Outfit']">
-                  Image Generator
-                </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Pollinations FLUX image generation, cinematic styles, custom aspect ratios, and auto-refinement.
-                </p>
-              </div>
-            </div>
-            <div className="pt-5">
-              <Link
-                to="/image"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform"
-              >
-                <span>Create Visuals →</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Tool Card: Social Content */}
-          <div className="app-card app-card-interactive p-6 flex flex-col justify-between group">
-            <div className="space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-pink-50 dark:bg-pink-950/60 text-pink-600 dark:text-pink-400 flex items-center justify-center border border-pink-200/60 dark:border-pink-800/40">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <div className="space-y-1.5">
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-['Outfit']">
-                  Social Content Pack
-                </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Platform-tailored LinkedIn posts, X threads, Instagram carousels, and YouTube video scripts.
-                </p>
-              </div>
-            </div>
-            <div className="pt-5">
-              <Link
-                to="/social-pack"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-600 dark:text-pink-400 group-hover:translate-x-1 transition-transform"
-              >
-                <span>Generate Social →</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. How It Works Section: IDEA -> CREATE -> IMPROVE -> PUBLISH */}
-      <section id="how-it-works" className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-        <div className="text-center space-y-2 max-w-xl mx-auto">
-          <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white font-['Outfit']">
-            How It Works
-          </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            A seamless four-step creative pipeline from initial concept to published asset.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="app-card p-6 space-y-2.5 relative overflow-hidden">
-            <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 font-mono">
-              01 IDEA
-            </span>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white font-['Outfit']">
-              Input Concept
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Start with a prompt, rough idea, or active project context in the universal creation box.
-            </p>
-          </div>
-
-          <div className="app-card p-6 space-y-2.5 relative overflow-hidden">
-            <span className="text-xs font-bold text-purple-600 dark:text-purple-400 font-mono">
-              02 CREATE
-            </span>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white font-['Outfit']">
-              Generate Assets
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Synthesize structured articles, FLUX visuals, high-CTR titles, and social packs instantly.
-            </p>
-          </div>
-
-          <div className="app-card p-6 space-y-2.5 relative overflow-hidden">
-            <span className="text-xs font-bold text-blue-600 dark:text-blue-400 font-mono">
-              03 IMPROVE
-            </span>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white font-['Outfit']">
-              Score & Refine
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Audit quality, SEO, and brand consistency. Use inline AI editing to polish weakest areas.
-            </p>
-          </div>
-
-          <div className="app-card p-6 space-y-2.5 relative overflow-hidden">
-            <span className="text-xs font-bold text-pink-600 dark:text-pink-400 font-mono">
-              04 PUBLISH
-            </span>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white font-['Outfit']">
-              Export & Organize
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Save to project, export in Markdown / TXT / HTML, or copy directly for instant publishing.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Product Benefits */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-        <div className="text-center space-y-2 max-w-xl mx-auto">
-          <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white font-['Outfit']">
-            {t('benefitsHeading')}
-          </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            {t('benefitsSubtitle')}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {benefits.map((b, idx) => {
-            const Icon = b.icon;
-            return (
-              <div key={idx} className="app-card p-5 space-y-3">
-                <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                  <Icon className="w-4 h-4" />
+            {/* Floating Feature Card — Top Left */}
+            <FloatingElement
+              amplitude={10}
+              duration={6.5}
+              className="hidden md:block absolute -top-6 -left-8 lg:-left-12 z-20"
+            >
+              <div className="glass-panel rounded-2xl p-3.5 flex items-center gap-3 shadow-glow-violet">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#6D5AE6] to-[#312E81] text-white flex items-center justify-center">
+                  <FileText className="w-4 h-4" />
                 </div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white font-['Outfit']">
-                  {b.title}
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  {b.desc}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 7. Alternating Feature Showcase Section */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 space-y-16">
-        {/* Feature 1: Writing & Ideation */}
-        <div className="app-card p-6 sm:p-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-b from-white to-slate-50/50 dark:from-[#0e1422] dark:to-[#090e18]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-4 text-left">
-              <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                {t('feature1Eyebrow')}
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-['Outfit']">
-                {t('feature1Title')}
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                {t('feature1Desc')}
-              </p>
-              <ul className="space-y-2 pt-2 text-xs text-slate-600 dark:text-slate-300">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-500 shrink-0" />
-                  <span>{t('feature1Bullet1')}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-500 shrink-0" />
-                  <span>{t('feature1Bullet2')}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-500 shrink-0" />
-                  <span>{t('feature1Bullet3')}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-500 shrink-0" />
-                  <span>{t('feature1Bullet4')}</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="lg:col-span-6 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-3 text-left text-xs">
-              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
-                <span className="font-semibold text-slate-800 dark:text-slate-200">Article Reader Preview</span>
-                <span className="text-[10px] text-slate-400">Markdown Active</span>
-              </div>
-              <div className="space-y-2 text-slate-600 dark:text-slate-400">
-                <div className="h-3.5 bg-slate-200 dark:bg-slate-800 rounded w-3/4" />
-                <div className="h-2.5 bg-slate-100 dark:bg-slate-850 rounded w-full" />
-                <div className="h-2.5 bg-slate-100 dark:bg-slate-850 rounded w-5/6" />
-                <div className="p-2.5 rounded bg-slate-50 dark:bg-slate-950 font-mono text-[10px] text-slate-700 dark:text-slate-300">
-                  // Structured code patterns and formatting
+                <div className="text-left">
+                  <p className="text-xs font-bold text-[#11152B] dark:text-white leading-none">
+                    Article Generator
+                  </p>
+                  <p className="text-[10px] text-[#76709C] dark:text-[#C7C4E2] mt-1">
+                    Structured Markdown drafts
+                  </p>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
+            </FloatingElement>
 
-        {/* Feature 2: Visual Creation */}
-        <div className="app-card p-6 sm:p-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-b from-white to-slate-50/50 dark:from-[#0e1422] dark:to-[#090e18]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 order-2 lg:order-1 p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-4 text-center">
-              <div className="h-32 rounded-lg bg-gradient-to-tr from-indigo-500/20 to-purple-500/20 border border-slate-200 dark:border-slate-800 flex items-center justify-center">
-                <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-                  Contextual Style Synthesis
+            {/* Floating Feature Card — Top Right */}
+            <FloatingElement
+              amplitude={11}
+              duration={7.4}
+              delay={0.8}
+              className="hidden md:block absolute top-8 -right-6 lg:-right-12 z-20"
+            >
+              <div className="glass-panel rounded-2xl p-3.5 flex items-center gap-3 shadow-glow-cyan">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#67E8F9] to-[#6D5AE6] text-white flex items-center justify-center">
+                  <ImageIcon className="w-4 h-4" />
+                </div>
+                <div className="text-left">
+                  <p className="text-xs font-bold text-[#11152B] dark:text-white leading-none">
+                    AI Image Studio
+                  </p>
+                  <p className="text-[10px] text-[#76709C] dark:text-[#C7C4E2] mt-1">
+                    Anime, Cinematic & more
+                  </p>
+                </div>
+              </div>
+            </FloatingElement>
+
+            {/* Floating Feature Card — Bottom Left */}
+            <FloatingElement
+              amplitude={9}
+              duration={8}
+              delay={1.3}
+              className="hidden md:block absolute -bottom-6 left-6 lg:left-10 z-20"
+            >
+              <div className="glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-2.5 shadow-glow-pink">
+                <Wand2 className="w-4 h-4 text-[#6D5AE6] dark:text-[#F5D0FE]" />
+                <span className="text-xs font-semibold text-[#11152B] dark:text-white">
+                  Instant Title Ideation
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-2 text-[10px] font-medium text-slate-600 dark:text-slate-400">
-                <div className="p-1.5 rounded bg-slate-50 dark:bg-slate-800">Realistic</div>
-                <div className="p-1.5 rounded bg-slate-50 dark:bg-slate-800">Cinematic</div>
-                <div className="p-1.5 rounded bg-slate-50 dark:bg-slate-800">Anime</div>
-              </div>
-            </div>
+            </FloatingElement>
 
-            <div className="lg:col-span-6 order-1 lg:order-2 space-y-4 text-left">
-              <span className="text-xs font-semibold uppercase tracking-wider text-purple-600 dark:text-purple-400">
-                {t('feature2Eyebrow')}
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-['Outfit']">
-                {t('feature2Title')}
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                {t('feature2Desc')}
-              </p>
-              <ul className="space-y-2 pt-2 text-xs text-slate-600 dark:text-slate-300">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-purple-500 shrink-0" />
-                  <span>{t('feature2Bullet1')}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-purple-500 shrink-0" />
-                  <span>{t('feature2Bullet2')}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-purple-500 shrink-0" />
-                  <span>{t('feature2Bullet3')}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-purple-500 shrink-0" />
-                  <span>{t('feature2Bullet4')}</span>
-                </li>
-              </ul>
-            </div>
-          </div>
+            {/* Floating Feature Card — Bottom Right */}
+            <FloatingElement
+              amplitude={8}
+              duration={6.9}
+              delay={0.4}
+              className="hidden md:block absolute -bottom-5 right-6 lg:right-12 z-20"
+            >
+              <div className="glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-2.5">
+                <Layers className="w-4 h-4 text-[#312E81] dark:text-[#67E8F9]" />
+                <span className="text-xs font-semibold text-[#11152B] dark:text-white">
+                  Clean PNG Cutouts
+                </span>
+              </div>
+            </FloatingElement>
+          </motion.div>
         </div>
       </section>
 
-      {/* 8. Focused CTA Section */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        <div className="app-card p-8 sm:p-12 rounded-2xl space-y-5 bg-gradient-to-b from-white to-slate-50 dark:from-[#0e1422] dark:to-[#080c14] border border-slate-200 dark:border-slate-800 shadow-md">
-          <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white font-['Outfit']">
-            {t('ctaHeading')}
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
-            {t('ctaSubtitle')}
-          </p>
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link to={isAuthenticated ? '/dashboard' : '/register'}>
-              <Button size="md" icon={ArrowRight}>
-                {isAuthenticated ? t('navWorkspace') : t('ctaPrimaryBtn')}
-              </Button>
-            </Link>
-            <a href="#tools">
-              <Button variant="outline" size="md">
-                {t('ctaSecondaryBtn')}
-              </Button>
-            </a>
+      {/* ─── 2. SCROLL-BASED STORYTELLING (SECTIONS A–E) ─── */}
+      <StorytellingSections />
+
+      {/* ─── 3. AI FEATURES SHOWCASE (#tools) ─── */}
+      <section id="tools" className="relative py-20 sm:py-28 scroll-mt-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-white/55 to-transparent dark:via-[#171D3B]/55"
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-4">
+            <Reveal>
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-[11px] font-bold uppercase tracking-[0.16em] text-[#6D5AE6] dark:text-[#C4B5FD]">
+                <Sparkles className="w-3.5 h-3.5" />
+                Core AI Suite
+              </span>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#11152B] dark:text-white leading-[1.12]">
+                Four Powerful Tools.{' '}
+                <span className="cf-gradient-text">Endless Creations.</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.14}>
+              <p className="text-sm sm:text-base text-[#433D6B] dark:text-[#C7C4E2]">
+                Every tool connects straight into your existing CreateForge AI workspace.
+              </p>
+            </Reveal>
           </div>
+
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {FEATURE_TOOLS.map((tool) => {
+              const Icon = tool.icon;
+              return (
+                <StaggerItem key={tool.title}>
+                  <TiltCard intensity={4} className="h-full">
+                    <div
+                      className={`cf-glow-border relative h-full overflow-hidden rounded-3xl glass-panel p-6 sm:p-7 flex flex-col justify-between gap-6 bg-gradient-to-br ${tool.glowBg} group`}
+                    >
+                      <div className="space-y-5">
+                        {/* Top Header */}
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex items-center gap-3.5">
+                            <div
+                              className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${tool.gradient} text-white flex items-center justify-center shadow-[0_10px_24px_-8px_rgba(109,90,230,0.55)] shrink-0`}
+                            >
+                              <Icon className="w-5 h-5" />
+                            </div>
+                            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#11152B] dark:text-white leading-tight">
+                              {tool.title}
+                            </h3>
+                          </div>
+                        </div>
+
+                        {/* Optional Replaceable Illustration Preview */}
+                        {tool.slot ? (
+                          <IllustrationFrame
+                            slot={tool.slot}
+                            variant={tool.variant}
+                            compact
+                            aspectClass="aspect-[16/9]"
+                            className="rounded-2xl"
+                          />
+                        ) : (
+                          <div className="relative aspect-[16/9] rounded-2xl border border-[#6D5AE6]/15 dark:border-[#A78BFA]/20 bg-gradient-to-br from-[#F5F3FF] via-[#F5D0FE]/45 to-[#E0E7FF]/70 dark:from-[#161B36] dark:via-[#312E81]/40 dark:to-[#1C2244] p-5 flex flex-col justify-center gap-2.5 overflow-hidden">
+                            {[
+                              'The Quiet Craft of Memorable Digital Storytelling',
+                              '7 Headline Patterns That Invite Curious Readers',
+                              'How Visual Worlds Elevate Every Written Idea',
+                            ].map((headline, idx) => (
+                              <div
+                                key={headline}
+                                className="glass-chip rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs text-[#11152B] dark:text-[#F5F3FF]"
+                              >
+                                <span className="font-medium truncate">{headline}</span>
+                                <span className="text-[10px] font-mono text-[#6D5AE6] dark:text-[#67E8F9] shrink-0">
+                                  0{idx + 1}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        <p className="text-sm text-[#433D6B] dark:text-[#C7C4E2] leading-relaxed">
+                          {tool.desc}
+                        </p>
+                      </div>
+
+                      <div className="pt-1 flex items-center justify-between border-t border-[#6D5AE6]/10 dark:border-[#A78BFA]/15">
+                        <Link
+                          to={tool.to}
+                          className={`inline-flex items-center gap-2 text-sm font-bold ${tool.accentText} pt-4 group-hover:gap-3 transition-all`}
+                        >
+                          <span>{tool.cta}</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </Link>
+                        <span className="pt-4 inline-flex items-center gap-1 text-[11px] font-medium text-[#76709C] dark:text-[#8B8FB8]">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                          Ready
+                        </span>
+                      </div>
+                    </div>
+                  </TiltCard>
+                </StaggerItem>
+              );
+            })}
+          </StaggerContainer>
+        </div>
+      </section>
+
+      {/* ─── 4. HOW IT WORKS TIMELINE ─── */}
+      <WorkflowTimeline />
+
+      {/* ─── 5. HONEST PRODUCT SHOWCASE (NO FAKE TESTIMONIALS) ─── */}
+      <section className="relative py-12 sm:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <Reveal>
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-[11px] font-bold uppercase tracking-[0.16em] text-[#6D5AE6] dark:text-[#67E8F9]">
+                Inside the Studio
+              </span>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#11152B] dark:text-white">
+                See Your Creative Flow in Action
+              </h2>
+            </Reveal>
+            <Reveal delay={0.14}>
+              <p className="text-sm text-[#433D6B] dark:text-[#C7C4E2]">
+                Explore how ideas move seamlessly across writing, headlines, visual generation, and cutouts.
+              </p>
+            </Reveal>
+          </div>
+
+          <Reveal scale={0.97}>
+            <div className="glass-panel rounded-3xl p-2 sm:p-4">
+              <HeroProductPreview />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ─── 6. FINAL CONVERSION CTA ─── */}
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto">
+          <Reveal scale={0.96}>
+            <div className="relative overflow-hidden rounded-[2rem] p-10 sm:p-14 lg:p-16 text-center bg-gradient-to-br from-[#11152B] via-[#312E81] to-[#6D5AE6] text-white shadow-[0_28px_72px_-20px_rgba(49,46,129,0.65)] border border-[#A78BFA]/30">
+              <AmbientParticles count={12} />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#67E8F9]/30 blur-3xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#F5D0FE]/28 blur-3xl"
+              />
+
+              <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F5D0FE]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#67E8F9]" />
+                  <span>Begin Your Story</span>
+                </div>
+
+                <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
+                  Your Next Big Idea Deserves to Be Created.
+                </h2>
+
+                <p className="text-sm sm:text-base text-[#E0E7FF]/90 leading-relaxed max-w-lg mx-auto">
+                  Start creating smarter, faster, and more beautifully with CreateForge AI.
+                </p>
+
+                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                  <Link
+                    to={isAuthenticated ? '/dashboard' : '/register'}
+                    className="w-full sm:w-auto"
+                  >
+                    <button className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 px-7 rounded-2xl bg-white text-[#312E81] font-bold text-sm sm:text-base shadow-xl hover:bg-[#F5F3FF] hover:scale-[1.02] active:scale-[0.98] transition-all">
+                      <span>{isAuthenticated ? 'Go to Workspace' : 'Start Creating Free'}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </Link>
+                  <a
+                    href="#tools"
+                    className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-6 rounded-2xl border border-white/25 bg-white/10 backdrop-blur-md text-white font-semibold text-sm hover:bg-white/18 transition-all"
+                  >
+                    Explore AI Tools
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

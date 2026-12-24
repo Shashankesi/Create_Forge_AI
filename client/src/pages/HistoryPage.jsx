@@ -226,32 +226,34 @@ export const HistoryPage = ({ initialTab = 'all' }) => {
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
-        <div>
-          <div className="flex items-center space-x-2">
-            <span className="text-xl">📚</span>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white font-['Outfit']">
-              Creative Library 2.0
-            </h2>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#6955E8]/15 dark:border-[#C4B5FD]/15">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#6955E8] to-[#27205C] text-white flex items-center justify-center shadow-[0_8px_20px_-6px_rgba(105,85,232,0.55)] shrink-0">
+            <HistoryIcon className="w-5 h-5" />
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Centralized intelligent repository for articles, FLUX visuals, campaigns, and review comments.
-          </p>
+          <div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#11152B] dark:text-white font-display">
+              Creative Library
+            </h2>
+            <p className="text-xs text-[#433D6B] dark:text-[#C7C4E2] mt-0.5">
+              Centralized repository for articles, visuals, headlines, and saved creations.
+            </p>
+          </div>
         </div>
 
         {/* View Switchers */}
         <div className="flex items-center space-x-2">
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+          <div className="flex items-center bg-white/80 dark:bg-[#1C2244]/80 p-1 rounded-xl border border-[#6955E8]/18 dark:border-[#C4B5FD]/22">
             <button
               onClick={() => setViewMode('grid')}
-              className={`p-1.5 rounded-lg ${viewMode === 'grid' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`}
+              className={`p-1.5 rounded-lg transition-all ${viewMode === 'grid' ? 'bg-gradient-to-r from-[#6955E8] to-[#27205C] text-white shadow-xs' : 'text-[#76709C] hover:text-[#6955E8] dark:text-[#8B8FB8]'}`}
               title="Grid View"
             >
               <LayoutGrid className="w-4 h-4" />
             </button>
             <button
               onClick={() => setViewMode('list')}
-              className={`p-1.5 rounded-lg ${viewMode === 'list' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`}
+              className={`p-1.5 rounded-lg transition-all ${viewMode === 'list' ? 'bg-gradient-to-r from-[#6955E8] to-[#27205C] text-white shadow-xs' : 'text-[#76709C] hover:text-[#6955E8] dark:text-[#8B8FB8]'}`}
               title="List View"
             >
               <List className="w-4 h-4" />

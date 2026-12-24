@@ -5,6 +5,7 @@ import {
   Download,
   Trash2,
   Sparkles,
+  MoveHorizontal,
 } from 'lucide-react';
 import { ToolLayout } from '../components/common/ToolLayout';
 import { Button } from '../components/common/Button';
@@ -23,7 +24,11 @@ export const BackgroundRemoverPage = () => {
 
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
-  const [showOriginal, setShowOriginal] = useState(false);
+  const [viewMode, setViewMode] = useState('compare'); // 'compare' | 'cutout' | 'original'
+  const [sliderPos, setSliderPos] = useState(50);
+  const [isDraggingFile, setIsDraggingFile] = useState(false);
+  const [isDraggingSlider, setIsDraggingSlider] = useState(false);
+  const compareRef = useRef(null);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -139,24 +144,24 @@ export const BackgroundRemoverPage = () => {
         />
 
         {previewUrl ? (
-          <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 shadow-xs">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">
+          <div className="p-4 rounded-2xl glass-panel space-y-3">
+            <div className="flex items-center justify-between text-xs gap-2">
+              <span className="font-semibold text-[#11152B] dark:text-[#F4F1FF] truncate">
                 {selectedFile?.name || 'Selected Image'}
               </span>
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={loading}
-                  className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline px-1.5"
+                  className="text-xs font-semibold text-[#6955E8] dark:text-[#67E8F9] hover:underline px-1.5"
                 >
                   Replace
                 </button>
                 <button
                   onClick={handleClear}
                   disabled={loading}
-                  className="text-slate-400 hover:text-red-500 p-1"
+                  className="text-[#76709C] hover:text-rose-500 p-1 transition-colors"
                   title="Remove image"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -164,7 +169,7 @@ export const BackgroundRemoverPage = () => {
               </div>
             </div>
 
-            <div className="h-36 rounded-lg bg-slate-100 dark:bg-slate-950 flex items-center justify-center overflow-hidden border border-slate-200 dark:border-slate-800">
+            <div className="h-44 rounded-xl bg-[#F4F1FF] dark:bg-[#11152B] flex items-center justify-center overflow-hidden border border-[#6955E8]/15 dark:border-[#C4B5FD]/15">
               <img
                 src={previewUrl}
                 alt="Source preview"
@@ -175,16 +180,33 @@ export const BackgroundRemoverPage = () => {
         ) : (
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="p-8 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-xl text-center cursor-pointer transition-colors space-y-2 bg-slate-50/50 dark:bg-slate-900/30"
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDraggingFile(true);
+            }}
+            onDragLeave={() => setIsDraggingFile(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setIsDraggingFile(false);
+              const file = e.dataTransfer?.files?.[0];
+              if (file) {
+                handleFileChange({ target: { files: [file] } });
+              }
+            }}
+            className={`p-10 border-2 border-dashed rounded-2xl text-center cursor-pointer transition-all space-y-3 ${
+              isDraggingFile
+                ? 'border-[#6955E8] bg-[#6955E8]/10 scale-[1.01]'
+                : 'border-[#6955E8]/25 dark:border-[#C4B5FD]/25 hover:border-[#6955E8] bg-white/60 dark:bg-[#171D3B]/60'
+            }`}
           >
-            <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto text-slate-500">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#6955E8] to-[#27205C] text-white flex items-center justify-center mx-auto shadow-[0_8px_22px_-6px_rgba(105,85,232,0.55)]">
               <Upload className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+              <p className="text-sm font-bold text-[#11152B] dark:text-white font-display">
                 {t('uploadPrompt')}
               </p>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-[11px] text-[#76709C] dark:text-[#C7C4E2] mt-1">
                 {t('uploadFormatHint')}
               </p>
             </div>
@@ -192,13 +214,13 @@ export const BackgroundRemoverPage = () => {
         )}
       </div>
 
-      <div className="flex items-center justify-between text-xs text-slate-400">
+      <div className="flex items-center justify-between text-xs text-[#76709C] dark:text-[#C7C4E2]">
         <span>Need a test image?</span>
         <button
           type="button"
           onClick={loadSample}
           disabled={loading}
-          className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+          className="text-[#6955E8] dark:text-[#67E8F9] hover:underline font-semibold"
         >
           Load Demo Sample
         </button>
@@ -208,42 +230,62 @@ export const BackgroundRemoverPage = () => {
         onClick={handleProcess}
         disabled={loading || !previewUrl}
         loading={loading}
-        className="w-full shadow-sm"
+        className="w-full"
         icon={Sparkles}
       >
-        {loading ? '✦ Removing background…' : t('removeBgBtn')}
+        {loading ? 'Removing background…' : t('removeBgBtn')}
       </Button>
     </div>
   );
 
+  const updateSlider = (clientX) => {
+    if (!compareRef.current) return;
+    const rect = compareRef.current.getBoundingClientRect();
+    const raw = ((clientX - rect.left) / rect.width) * 100;
+    setSliderPos(Math.max(4, Math.min(96, raw)));
+  };
+
   const rightPane = (
     <div className="flex-1 flex flex-col justify-between space-y-4">
       {result || previewUrl ? (
-        <div className="space-y-4 flex-1 flex flex-col animate-in fade-in duration-300">
+        <div className="space-y-4 flex-1 flex flex-col">
           {/* Controls */}
-          <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-            <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs select-none">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#6955E8]/12 dark:border-[#C4B5FD]/15">
+            <div className="flex items-center bg-[#F4F1FF] dark:bg-[#11152B] p-1 rounded-full border border-[#6955E8]/15 dark:border-[#C4B5FD]/20 text-xs select-none">
+              {result && (
+                <button
+                  type="button"
+                  onClick={() => setViewMode('compare')}
+                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
+                    viewMode === 'compare'
+                      ? 'bg-gradient-to-r from-[#6955E8] to-[#27205C] text-white shadow-xs'
+                      : 'text-[#433D6B] dark:text-[#C7C4E2]'
+                  }`}
+                >
+                  Compare
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => setShowOriginal(false)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
-                  !showOriginal
-                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs font-semibold'
-                    : 'text-slate-500'
+                onClick={() => setViewMode('cutout')}
+                className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
+                  viewMode === 'cutout' || (!result && viewMode === 'compare')
+                    ? 'bg-gradient-to-r from-[#6955E8] to-[#27205C] text-white shadow-xs'
+                    : 'text-[#433D6B] dark:text-[#C7C4E2]'
                 }`}
               >
-                Transparent Cutout
+                Cutout
               </button>
               <button
                 type="button"
-                onClick={() => setShowOriginal(true)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all ${
-                  showOriginal
-                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs font-semibold'
-                    : 'text-slate-500'
+                onClick={() => setViewMode('original')}
+                className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
+                  viewMode === 'original'
+                    ? 'bg-gradient-to-r from-[#6955E8] to-[#27205C] text-white shadow-xs'
+                    : 'text-[#433D6B] dark:text-[#C7C4E2]'
                 }`}
               >
-                Original Photo
+                Original
               </button>
             </div>
 
@@ -268,11 +310,7 @@ export const BackgroundRemoverPage = () => {
                   >
                     Save to Project
                   </Button>
-                  <Button
-                    size="sm"
-                    icon={Download}
-                    onClick={handleDownload}
-                  >
+                  <Button size="sm" icon={Download} onClick={handleDownload}>
                     {t('downloadCutoutBtn')}
                   </Button>
                 </>
@@ -280,20 +318,89 @@ export const BackgroundRemoverPage = () => {
             </div>
           </div>
 
-          {/* Transparent Canvas Area */}
-          <div className="flex-1 flex items-center justify-center p-4 rounded-xl bg-checkered border border-slate-200 dark:border-slate-800 min-h-[380px] overflow-hidden shadow-inner">
-            <img
-              src={
-                showOriginal
-                  ? previewUrl
-                  : result
-                  ? result.processedImageUrl
-                  : previewUrl
-              }
-              alt="Cutout result"
-              className="max-h-[380px] w-auto max-w-full object-contain drop-shadow-md transition-all duration-300"
-            />
-          </div>
+          {/* Transparent Cutout / Interactive Before-After Slider */}
+          {result && viewMode === 'compare' ? (
+            <div className="space-y-2.5 flex-1 flex flex-col">
+              <div
+                ref={compareRef}
+                onPointerDown={(e) => {
+                  setIsDraggingSlider(true);
+                  e.currentTarget.setPointerCapture?.(e.pointerId);
+                  updateSlider(e.clientX);
+                }}
+                onPointerMove={(e) => {
+                  if (isDraggingSlider) updateSlider(e.clientX);
+                }}
+                onPointerUp={() => setIsDraggingSlider(false)}
+                onPointerCancel={() => setIsDraggingSlider(false)}
+                className="relative flex-1 min-h-[380px] rounded-2xl bg-checkered border border-[#6955E8]/20 dark:border-[#C4B5FD]/25 overflow-hidden select-none touch-none cursor-ew-resize"
+              >
+                {/* Cutout base layer */}
+                <img
+                  src={result.processedImageUrl}
+                  alt="Transparent cutout"
+                  className="absolute inset-0 w-full h-full object-contain p-4 pointer-events-none"
+                />
+
+                {/* Original clipped overlay */}
+                <div
+                  className="absolute inset-0 overflow-hidden bg-[#11152B]/10 pointer-events-none"
+                  style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                >
+                  <img
+                    src={previewUrl}
+                    alt="Original image"
+                    className="w-full h-full object-contain p-4"
+                  />
+                </div>
+
+                {/* Draggable Divider */}
+                <div
+                  className="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_12px_rgba(255,255,255,0.95)] pointer-events-none"
+                  style={{ left: `${sliderPos}%` }}
+                >
+                  <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-[#27205C] shadow-xl border border-[#C4B5FD] flex items-center justify-center">
+                    <MoveHorizontal className="w-4 h-4" />
+                  </div>
+                </div>
+
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#11152B]/75 text-white backdrop-blur-md">
+                  Original
+                </span>
+                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/90 text-[#27205C] backdrop-blur-md border border-[#6955E8]/20">
+                  Cutout
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-3 px-1">
+                <span className="text-[11px] text-[#76709C] dark:text-[#C7C4E2]">
+                  Drag slider to compare original and cutout
+                </span>
+                <input
+                  type="range"
+                  min={4}
+                  max={96}
+                  value={Math.round(sliderPos)}
+                  onChange={(e) => setSliderPos(Number(e.target.value))}
+                  aria-label="Before and after comparison"
+                  className="w-28 accent-[#6955E8] cursor-pointer"
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="flex-1 flex items-center justify-center p-4 rounded-2xl bg-checkered border border-[#6955E8]/15 dark:border-[#C4B5FD]/20 min-h-[380px] overflow-hidden shadow-inner">
+              <img
+                src={
+                  viewMode === 'original'
+                    ? previewUrl
+                    : result
+                    ? result.processedImageUrl
+                    : previewUrl
+                }
+                alt="Cutout result"
+                className="max-h-[380px] w-auto max-w-full object-contain drop-shadow-md transition-all duration-300"
+              />
+            </div>
+          )}
         </div>
       ) : (
         <div className="flex-1 flex items-center justify-center">
