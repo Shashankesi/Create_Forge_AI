@@ -23,10 +23,12 @@ import { CreativePipelineNav } from '../components/common/CreativePipelineNav';
 import { CreateForgeAssistant } from '../components/common/CreateForgeAssistant';
 import { useToast } from '../context/ToastContext';
 import { useProject } from '../context/ProjectContext';
+import { useLanguage } from '../context/LanguageContext';
 import { aiService } from '../services/aiService';
 
 export const SocialPackPage = () => {
   const { showToast } = useToast();
+  const { outputLanguage } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const { activeProject, creativeContext, useProjectContext, setUseProjectContext, addAssetToActiveProject, refreshProjects } = useProject();
@@ -84,6 +86,7 @@ export const SocialPackPage = () => {
         articleContent: isFromArticleMode ? articleText.trim() : undefined,
         targetAudience,
         tone,
+        outputLanguage,
         projectId: activeProject?._id || activeProject?.id,
       });
 

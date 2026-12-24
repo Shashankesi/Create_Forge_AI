@@ -11,6 +11,7 @@ const {
   validateTitleInput,
   validateImageInput,
 } = require('../utils/validation');
+const { normalizeOutputLanguage } = require('../utils/languageInstructions');
 
 /**
  * Normalizes provider / runtime AI errors into friendly user messages
@@ -179,6 +180,7 @@ const generateArticle = async (req, res, next) => {
       brandContext = req.body.advancedOptions?.brandKit || null,
       sourceContext = '',
       projectId = null,
+      outputLanguage = 'en',
     } = req.body;
 
     const result = await articleService.generateArticle({
@@ -193,6 +195,7 @@ const generateArticle = async (req, res, next) => {
       brandContext,
       sourceContext,
       projectId,
+      outputLanguage: normalizeOutputLanguage(outputLanguage),
     });
 
     const historyDoc = await recordHistory({
@@ -314,6 +317,7 @@ const generateTitles = async (req, res, next) => {
       targetAudience = 'General',
       tone = 'Engaging',
       count = 10,
+      outputLanguage = 'en',
     } = req.body;
 
     const result = await titleService.generateTitles({
@@ -322,6 +326,7 @@ const generateTitles = async (req, res, next) => {
       targetAudience,
       tone,
       count,
+      outputLanguage: normalizeOutputLanguage(outputLanguage),
     });
 
     const historyDoc = await recordHistory({
@@ -839,6 +844,7 @@ const generateSocialPack = async (req, res, next) => {
       tone,
       brandVoice,
       projectId,
+      outputLanguage = 'en',
     } = req.body;
 
     const result = await socialPackService.generateSocialPack({
@@ -848,6 +854,7 @@ const generateSocialPack = async (req, res, next) => {
       targetAudience,
       tone,
       brandVoice,
+      outputLanguage: normalizeOutputLanguage(outputLanguage),
     });
 
     const userId = req.user ? req.user._id || req.user.id : null;

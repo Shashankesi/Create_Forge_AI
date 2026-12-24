@@ -59,7 +59,7 @@ export const LoginPage = () => {
 
     const cleanEmail = email.trim();
     if (!cleanEmail || !password) {
-      setError('Please provide your email and password.');
+      setError(t('errEmailPassword'));
       return;
     }
 
@@ -67,16 +67,16 @@ export const LoginPage = () => {
     try {
       const res = await login({ email: cleanEmail, password });
       if (res?.success) {
-        showToast('Signed in successfully.', 'success');
+        showToast(t('toastSignedIn'), 'success');
         navigate(targetPath, { replace: true });
       } else {
-        setError(res?.message || 'Invalid email or password. Please try again.');
+        setError(res?.message || t('errInvalidLogin'));
       }
     } catch (err) {
       setError(
         err?.customMessage ||
           err?.response?.data?.message ||
-          'Invalid email or password. Please try again.'
+          t('errInvalidLogin')
       );
     } finally {
       setLoading(false);
@@ -122,10 +122,10 @@ export const LoginPage = () => {
 
             <div className="space-y-2.5 pt-2">
               <h1 className="text-2xl sm:text-3xl font-extrabold font-display leading-[1.15] text-white">
-                Welcome Back to Your Creative Universe.
+                {t('loginHeroTitle')}
               </h1>
               <p className="text-xs sm:text-sm text-[#DCE5FF]/85 leading-relaxed max-w-md">
-                Your ideas are waiting. Sign in and continue creating something extraordinary.
+                {t('loginHeroDesc')}
               </p>
             </div>
           </div>
@@ -145,12 +145,12 @@ export const LoginPage = () => {
               className="hidden sm:flex absolute -top-3 -right-2 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 items-center gap-1.5 text-[11px] font-semibold text-white shadow-lg"
             >
               <Sparkles className="w-3 h-3 text-[#67E8F9]" />
-              <span>AI Studio Ready</span>
+              <span>{t('loginHeroBadge')}</span>
             </FloatingElement>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-4 border-t border-white/15 relative z-10 text-[11px] text-[#DCE5FF]">
-            {['Articles & Titles', 'Visual Synthesis', 'Saved Library'].map((item) => (
+            {[t('loginFeature1'), t('loginFeature2'), t('loginFeature3')].map((item) => (
               <div key={item} className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#67E8F9] shrink-0" />
                 <span>{item}</span>
@@ -206,7 +206,7 @@ export const LoginPage = () => {
                     className="text-[11px] font-medium text-[#76709C] hover:text-[#6955E8] dark:hover:text-[#67E8F9] flex items-center gap-1 transition-colors"
                   >
                     {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                    <span>{showPassword ? 'Hide' : 'Show'}</span>
+                    <span>{showPassword ? t('hide') : t('show')}</span>
                   </button>
                 </div>
                 <div className="relative">
@@ -230,7 +230,7 @@ export const LoginPage = () => {
                 className="w-full mt-2"
                 icon={ArrowRight}
               >
-                {loading ? 'Signing in...' : t('signInBtn')}
+                {loading ? t('signingIn') : t('signInBtn')}
               </Button>
             </form>
 

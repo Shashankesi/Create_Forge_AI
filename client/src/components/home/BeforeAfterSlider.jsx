@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { MoveHorizontal, Sparkles, Layers, Image as ImageIcon } from 'lucide-react';
 import { IllustrationFrame } from '../common/IllustrationFrame';
+import { useLanguage } from '../../context/LanguageContext';
 
 /**
  * BeforeAfterSlider — Refine Section Visual Showcase
@@ -8,6 +9,7 @@ import { IllustrationFrame } from '../common/IllustrationFrame';
  * with an instant toggle to an interactive draggable Before / After cutout comparison demo.
  */
 export const BeforeAfterSlider = () => {
+  const { t } = useLanguage();
   const [mode, setMode] = useState('artwork'); // 'artwork' | 'compare'
   const [position, setPosition] = useState(52);
   const [isDragging, setIsDragging] = useState(false);
@@ -91,7 +93,7 @@ export const BeforeAfterSlider = () => {
             }`}
           >
             <ImageIcon className="w-3.5 h-3.5" />
-            <span>Illustration</span>
+            <span>{t('refineTabArtwork')}</span>
           </button>
           <button
             type="button"
@@ -103,13 +105,13 @@ export const BeforeAfterSlider = () => {
             }`}
           >
             <MoveHorizontal className="w-3.5 h-3.5" />
-            <span>Live Compare</span>
+            <span>{t('refineTabCompare')}</span>
           </button>
         </div>
 
         <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium text-[#76709C] dark:text-[#C7C4E2]">
           <Sparkles className="w-3.5 h-3.5 text-[#6955E8] dark:text-[#67E8F9]" />
-          {mode === 'artwork' ? 'Clean PNG isolation' : 'Drag handle to compare'}
+          {mode === 'artwork' ? t('refineHintArtwork') : t('refineHintCompare')}
         </span>
       </div>
 
@@ -160,11 +162,11 @@ export const BeforeAfterSlider = () => {
 
             <span className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#11152B]/75 text-white backdrop-blur-md border border-white/20">
               <Layers className="w-3 h-3 text-[#C4B5FD]" />
-              Original
+              {t('refineOriginal')}
             </span>
             <span className="absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/90 dark:bg-[#11152B]/85 text-[#27205C] dark:text-[#67E8F9] backdrop-blur-md border border-[#6955E8]/20 dark:border-[#67E8F9]/30">
               <Sparkles className="w-3 h-3" />
-              Transparent PNG
+              {t('refineTransparent')}
             </span>
           </div>
 

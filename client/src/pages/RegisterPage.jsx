@@ -48,10 +48,10 @@ export const RegisterPage = () => {
     if (pwd.length >= 10) score += 25;
     if (/[A-Z]/.test(pwd)) score += 25;
     if (/[0-9!@#$%^&*]/.test(pwd)) score += 25;
-    if (score <= 25) return { score, label: 'Weak', color: 'bg-rose-500', text: 'text-rose-500' };
-    if (score <= 50) return { score, label: 'Fair', color: 'bg-amber-500', text: 'text-amber-500' };
-    if (score <= 75) return { score, label: 'Good', color: 'bg-[#6955E8]', text: 'text-[#6955E8] dark:text-[#C4B5FD]' };
-    return { score, label: 'Strong', color: 'bg-emerald-500', text: 'text-emerald-600 dark:text-emerald-400' };
+    if (score <= 25) return { score, label: t('strengthWeak'), color: 'bg-rose-500', text: 'text-rose-500' };
+    if (score <= 50) return { score, label: t('strengthFair'), color: 'bg-amber-500', text: 'text-amber-500' };
+    if (score <= 75) return { score, label: t('strengthGood'), color: 'bg-[#6955E8]', text: 'text-[#6955E8] dark:text-[#C4B5FD]' };
+    return { score, label: t('strengthStrong'), color: 'bg-emerald-500', text: 'text-emerald-600 dark:text-emerald-400' };
   };
 
   const strength = getPasswordStrength(password);
@@ -65,22 +65,22 @@ export const RegisterPage = () => {
     const cleanEmail = email.trim();
 
     if (!cleanName) {
-      setError('Please provide your name.');
+      setError(t('errNameRequired'));
       return;
     }
 
     if (!cleanEmail) {
-      setError('Please provide a valid email address.');
+      setError(t('errEmailRequired'));
       return;
     }
 
     if (password.length < 6) {
-      setError('Password must be at least 6 characters long.');
+      setError(t('errPasswordMin'));
       return;
     }
 
     if (password !== confirmPassword) {
-      setError('Passwords do not match.');
+      setError(t('errPasswordMismatch'));
       return;
     }
 
@@ -93,16 +93,16 @@ export const RegisterPage = () => {
       });
 
       if (res?.success) {
-        showToast('Account created successfully.', 'success');
+        showToast(t('toastAccountCreated'), 'success');
         navigate('/dashboard', { replace: true });
       } else {
-        setError(res?.message || 'Failed to create account. Please try again.');
+        setError(res?.message || t('errRegisterFailed'));
       }
     } catch (err) {
       setError(
         err?.customMessage ||
           err?.response?.data?.message ||
-          'Failed to create account. Please try again.'
+          t('errRegisterFailed')
       );
     } finally {
       setLoading(false);
@@ -148,10 +148,10 @@ export const RegisterPage = () => {
 
             <div className="space-y-2.5 pt-2">
               <h1 className="text-2xl sm:text-3xl font-extrabold font-display leading-[1.15] text-white">
-                Start Creating Something Extraordinary.
+                {t('registerHeroTitle')}
               </h1>
               <p className="text-xs sm:text-sm text-[#DCE5FF]/85 leading-relaxed">
-                Join CreateForge AI and bring your creative ideas to life.
+                {t('registerHeroDesc')}
               </p>
             </div>
           </div>
@@ -170,15 +170,15 @@ export const RegisterPage = () => {
               className="hidden sm:flex absolute -bottom-3 -left-2 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 items-center gap-1.5 text-[11px] font-semibold text-white shadow-lg"
             >
               <Sparkles className="w-3 h-3 text-[#F5D0FE]" />
-              <span>Free Workspace</span>
+              <span>{t('registerHeroBadge')}</span>
             </FloatingElement>
           </div>
 
           <div className="space-y-2.5 pt-4 border-t border-white/15 relative z-10 text-xs text-[#DCE5FF]">
             {[
-              'Full access to AI writing, titles & visuals',
-              'Personal creation history & projects',
-              'Light and dark mode workspace',
+              t('registerFeature1'),
+              t('registerFeature2'),
+              t('registerFeature3'),
             ].map((item) => (
               <div key={item} className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#67E8F9] shrink-0" />
@@ -255,7 +255,7 @@ export const RegisterPage = () => {
                       type={showPassword ? 'text' : 'password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Min 6 chars"
+                      placeholder={t('minPasswordPlaceholder')}
                       className="w-full pl-9 pr-3 py-2.5 text-sm bg-white/90 dark:bg-[#11152B]/80 border border-[#6955E8]/20 dark:border-[#C4B5FD]/25 hover:border-[#6955E8]/35 rounded-xl text-[#11152B] dark:text-[#F4F1FF] placeholder-[#76709C]/70 focus:outline-none focus:ring-2 focus:ring-[#6955E8]/35 focus:border-[#6955E8] transition-all"
                       required
                     />
@@ -264,7 +264,7 @@ export const RegisterPage = () => {
 
                 <div className="space-y-1.5">
                   <label className="block text-xs font-semibold text-[#27205C] dark:text-[#C4B5FD]">
-                    Confirm Password
+                    {t('confirmPasswordLabel')}
                   </label>
                   <div className="relative">
                     <Lock className="w-4 h-4 text-[#76709C] dark:text-[#8B8FB8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -272,7 +272,7 @@ export const RegisterPage = () => {
                       type={showPassword ? 'text' : 'password'}
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      placeholder="Repeat password"
+                      placeholder={t('confirmPasswordPlaceholder')}
                       className="w-full pl-9 pr-3 py-2.5 text-sm bg-white/90 dark:bg-[#11152B]/80 border border-[#6955E8]/20 dark:border-[#C4B5FD]/25 hover:border-[#6955E8]/35 rounded-xl text-[#11152B] dark:text-[#F4F1FF] placeholder-[#76709C]/70 focus:outline-none focus:ring-2 focus:ring-[#6955E8]/35 focus:border-[#6955E8] transition-all"
                       required
                     />
@@ -292,7 +292,7 @@ export const RegisterPage = () => {
                     />
                   </div>
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-[#76709C] dark:text-[#8B8FB8]">Password strength</span>
+                    <span className="text-[#76709C] dark:text-[#8B8FB8]">{t('passwordStrengthLabel')}</span>
                     <span className={`font-semibold ${strength.text}`}>{strength.label}</span>
                   </div>
                 </div>
@@ -306,7 +306,7 @@ export const RegisterPage = () => {
                 className="w-full mt-2"
                 icon={ArrowRight}
               >
-                {loading ? 'Creating account...' : t('signUpBtn')}
+                {loading ? t('creatingAccount') : t('signUpBtn')}
               </Button>
             </form>
 

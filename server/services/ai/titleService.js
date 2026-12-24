@@ -1,13 +1,15 @@
 const geminiService = require('./geminiService');
 const grokService = require('./grokService');
 const promptUnderstandingService = require('./promptUnderstandingService');
+const { getLanguageInstruction } = require('../../utils/languageInstructions');
 
 class TitleService {
   /**
    * Generate 10 high-impact, genuinely distinct categorized blog titles
    */
-  async generateTitles({ topic: rawTopic, niche = 'General', targetAudience = 'General', tone = 'Engaging', count = 10 }) {
+  async generateTitles({ topic: rawTopic, niche = 'General', targetAudience = 'General', tone = 'Engaging', count = 10, outputLanguage = 'en' }) {
     const startTime = Date.now();
+    const languageInstruction = getLanguageInstruction(outputLanguage);
 
     // 1. Semantic normalization
     const { normalizedTopic } = promptUnderstandingService.normalize(rawTopic);
@@ -15,6 +17,7 @@ class TitleService {
 
     const systemPrompt = `You are a world-class editorial headline strategist and copywriter.
 Generate exactly ${titleCount} high-impact, engaging, and genuinely distinct blog titles specifically for "${normalizedTopic}".
+${languageInstruction}
 
 Ensure diverse psychological angles and editorial categories:
 1. "How-To" (Actionable, step-by-step)

@@ -156,7 +156,7 @@ export const BackgroundRemoverPage = () => {
                   disabled={loading}
                   className="text-xs font-semibold text-[#6955E8] dark:text-[#67E8F9] hover:underline px-1.5"
                 >
-                  Replace
+                  {t('bgReplace')}
                 </button>
                 <button
                   onClick={handleClear}
@@ -215,14 +215,14 @@ export const BackgroundRemoverPage = () => {
       </div>
 
       <div className="flex items-center justify-between text-xs text-[#76709C] dark:text-[#C7C4E2]">
-        <span>Need a test image?</span>
+        <span>{t('bgTestImageHint')}</span>
         <button
           type="button"
           onClick={loadSample}
           disabled={loading}
           className="text-[#6955E8] dark:text-[#67E8F9] hover:underline font-semibold"
         >
-          Load Demo Sample
+          {t('bgLoadSample')}
         </button>
       </div>
 
@@ -233,7 +233,7 @@ export const BackgroundRemoverPage = () => {
         className="w-full"
         icon={Sparkles}
       >
-        {loading ? 'Removing background…' : t('removeBgBtn')}
+        {loading ? t('removingBg') : t('removeBgBtn')}
       </Button>
     </div>
   );
@@ -262,7 +262,7 @@ export const BackgroundRemoverPage = () => {
                       : 'text-[#433D6B] dark:text-[#C7C4E2]'
                   }`}
                 >
-                  Compare
+                  {t('bgTabCompare')}
                 </button>
               )}
               <button
@@ -274,7 +274,7 @@ export const BackgroundRemoverPage = () => {
                     : 'text-[#433D6B] dark:text-[#C7C4E2]'
                 }`}
               >
-                Cutout
+                {t('bgTabCutout')}
               </button>
               <button
                 type="button"
@@ -285,7 +285,7 @@ export const BackgroundRemoverPage = () => {
                     : 'text-[#433D6B] dark:text-[#C7C4E2]'
                 }`}
               >
-                Original
+                {t('bgTabOriginal')}
               </button>
             </div>
 
@@ -308,7 +308,7 @@ export const BackgroundRemoverPage = () => {
                       }
                     }}
                   >
-                    Save to Project
+                    {t('bgSaveProject')}
                   </Button>
                   <Button size="sm" icon={Download} onClick={handleDownload}>
                     {t('downloadCutoutBtn')}
@@ -365,15 +365,15 @@ export const BackgroundRemoverPage = () => {
                 </div>
 
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#11152B]/75 text-white backdrop-blur-md">
-                  Original
+                  {t('bgTabOriginal')}
                 </span>
                 <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/90 text-[#27205C] backdrop-blur-md border border-[#6955E8]/20">
-                  Cutout
+                  {t('bgTabCutout')}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-3 px-1">
                 <span className="text-[11px] text-[#76709C] dark:text-[#C7C4E2]">
-                  Drag slider to compare original and cutout
+                  {t('bgDragHint')}
                 </span>
                 <input
                   type="range"

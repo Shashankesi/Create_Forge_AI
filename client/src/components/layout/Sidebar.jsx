@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CreateForgeLogo } from '../brand/CreateForgeLogo';
 import { Avatar } from '../common/Avatar';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 import {
   LayoutDashboard,
   BookOpen,
@@ -31,6 +32,7 @@ export const Sidebar = ({
   onToggleCollapse,
 }) => {
   const { user, logout } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -40,42 +42,42 @@ export const Sidebar = ({
 
   const navGroups = [
     {
-      title: 'WORKSPACE',
-      items: [{ name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard }],
+      title: t('menuWorkspace'),
+      items: [{ name: t('navDashboard'), path: '/dashboard', icon: LayoutDashboard }],
     },
     {
-      title: 'CREATE',
+      title: t('menuCreate'),
       items: [
-        { name: 'Article Generator', path: '/article', icon: BookOpen },
-        { name: 'Blog Titles', path: '/titles', icon: Heading },
-        { name: 'Image Generator', path: '/image', icon: ImageIcon },
-        { name: 'Social Content', path: '/social-pack', icon: Share2 },
+        { name: t('toolArticle'), path: '/article', icon: BookOpen },
+        { name: t('toolTitles'), path: '/titles', icon: Heading },
+        { name: t('toolImage'), path: '/image', icon: ImageIcon },
+        { name: t('toolSocial'), path: '/social-pack', icon: Share2 },
       ],
     },
     {
-      title: 'OPTIMIZE',
+      title: t('menuOptimize'),
       items: [
-        { name: 'SEO Studio', path: '/seo-studio', icon: Globe },
-        { name: 'Background Remover', path: '/background-remover', icon: Layers },
+        { name: t('toolSeoStudio'), path: '/seo-studio', icon: Globe },
+        { name: t('toolBackground'), path: '/background-remover', icon: Layers },
       ],
     },
     {
-      title: 'LIBRARY',
+      title: t('menuLibrary'),
       items: [
-        { name: 'Projects', path: '/projects', icon: Folder },
-        { name: 'History', path: '/history', icon: History },
-        { name: 'Favorites', path: '/favorites', icon: Heart },
+        { name: t('toolProjects'), path: '/projects', icon: Folder },
+        { name: t('toolHistory'), path: '/history', icon: History },
+        { name: t('toolFavorites'), path: '/favorites', icon: Heart },
       ],
     },
     {
-      title: 'BRAND',
-      items: [{ name: 'Brand Kit', path: '/brand-kit', icon: Palette }],
+      title: t('menuBrand'),
+      items: [{ name: t('toolBrandKit'), path: '/brand-kit', icon: Palette }],
     },
     {
-      title: 'ACCOUNT',
+      title: t('menuAccount'),
       items: [
-        { name: 'Profile', path: '/profile', icon: User },
-        { name: 'Settings', path: '/settings', icon: Settings },
+        { name: t('toolProfile'), path: '/profile', icon: User },
+        { name: t('toolSettings'), path: '/settings', icon: Settings },
       ],
     },
   ];
@@ -99,7 +101,7 @@ export const Sidebar = ({
         {isMobile ? (
           <button
             onClick={() => setMobileOpen(false)}
-            aria-label="Close navigation"
+            aria-label={t('closeNav')}
             className="p-1.5 rounded-xl text-[#433D6B] hover:text-[#11152B] dark:text-[#C4B5FD] dark:hover:text-white hover:bg-[#F4F1FF] dark:hover:bg-[#27205C]/60 transition-colors"
           >
             <X className="w-5 h-5" />
@@ -107,8 +109,8 @@ export const Sidebar = ({
         ) : !isCollapsed && onToggleCollapse ? (
           <button
             onClick={onToggleCollapse}
-            title="Collapse sidebar"
-            aria-label="Collapse sidebar"
+            title={t('collapseSidebar')}
+            aria-label={t('collapseSidebar')}
             className="p-1.5 rounded-lg text-[#76709C] hover:text-[#6955E8] dark:text-[#8B8FB8] dark:hover:text-[#C4B5FD] hover:bg-[#F4F1FF] dark:hover:bg-[#27205C]/60 transition-colors"
           >
             <PanelLeftClose className="w-4 h-4" />
@@ -121,8 +123,8 @@ export const Sidebar = ({
         <div className="pt-3 flex justify-center">
           <button
             onClick={onToggleCollapse}
-            title="Expand sidebar"
-            aria-label="Expand sidebar"
+            title={t('expandSidebar')}
+            aria-label={t('expandSidebar')}
             className="p-2 rounded-xl text-[#76709C] hover:text-[#6955E8] dark:text-[#8B8FB8] dark:hover:text-[#C4B5FD] hover:bg-[#F4F1FF] dark:hover:bg-[#27205C]/60 transition-colors"
           >
             <PanelLeftOpen className="w-4 h-4" />
@@ -218,8 +220,8 @@ export const Sidebar = ({
             </button>
             <button
               onClick={handleLogout}
-              title="Sign Out"
-              aria-label="Sign Out"
+              title={t('navLogout')}
+              aria-label={t('navLogout')}
               className="p-2 rounded-xl text-[#76709C] hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
             >
               <LogOut className="w-4 h-4" />
@@ -247,8 +249,8 @@ export const Sidebar = ({
 
             <button
               onClick={handleLogout}
-              title="Sign Out"
-              aria-label="Sign Out"
+              title={t('navLogout')}
+              aria-label={t('navLogout')}
               className="p-1.5 rounded-lg text-[#76709C] hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors shrink-0"
             >
               <LogOut className="w-4 h-4" />

@@ -25,21 +25,16 @@ import { Button } from '../components/common/Button';
 import { EmptyState } from '../components/common/EmptyState';
 import { AmbientParticles, FloatingElement } from '../components/common/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useProject } from '../context/ProjectContext';
+import { formatDate, formatFullDate, formatNumber } from '../i18n/format';
 import { historyService } from '../services/historyService';
 import { projectService } from '../services/projectService';
-
-const ROTATING_PLACEHOLDERS = [
-  'Turn this product launch note into an engaging article, hero image, and social pack...',
-  'Generate 10 high-converting blog titles about calm digital design...',
-  'Paint a cinematic, Ghibli-inspired sunlit studio overlooking pastel clouds...',
-  'Draft an SEO-ready guide and LinkedIn thread from my attached document...',
-];
 
 /**
  * Smooth GPU-friendly animated counter for real backend statistics.
  */
-const AnimatedCounter = ({ value = 0 }) => {
+const AnimatedCounter = ({ value = 0, language = 'en' }) => {
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
@@ -65,13 +60,21 @@ const AnimatedCounter = ({ value = 0 }) => {
     return () => cancelAnimationFrame(frameId);
   }, [value]);
 
-  return <span>{display.toLocaleString()}</span>;
+  return <span>{formatNumber(display, language)}</span>;
 };
 
 export const DashboardPage = () => {
   const { user } = useAuth();
+  const { language, t } = useLanguage();
   const { activeProject, setActiveProject } = useProject();
   const navigate = useNavigate();
+
+  const rotatingPlaceholders = [
+    t('enginePlaceholder1'),
+    t('enginePlaceholder2'),
+    t('enginePlaceholder3'),
+    t('enginePlaceholder4'),
+  ];
 
   const [promptInput, setPromptInput] = useState('');
   const [selectedWorkflow, setSelectedWorkflow] = useState('article');
@@ -85,7 +88,7 @@ export const DashboardPage = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setPlaceholderIdx((prev) => (prev + 1) % ROTATING_PLACEHOLDERS.length);
+      setPlaceholderIdx((prev) => (prev + 1) % 4);
     }, 4200);
     return () => clearInterval(interval);
   }, []);
@@ -183,31 +186,26 @@ export const DashboardPage = () => {
 
   const getGreeting = () => {
     const hour = new Date().getHours();
-    if (hour < 12) return 'Good morning';
-    if (hour < 18) return 'Good afternoon';
-    return 'Good evening';
+    if (hour < 12) return t('greetingMorning');
+    if (hour < 18) return t('greetingAfternoon');
+    return t('greetingEvening');
   };
 
-  const formattedDate = new Date().toLocaleDateString(undefined, {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-  });
+  const formattedDate = formatFullDate(new Date(), language);
 
   const firstName = user?.name?.trim()?.split(' ')[0] || 'Creator';
 
-  // Only show statistics backed by actual API data
   const statCards = stats
     ? [
         {
-          label: 'Total Projects',
+          label: t('statProjects'),
           value: stats.projects ?? projects.length,
           icon: Folder,
           accent: 'from-[#6955E8] to-[#27205C]',
           textColor: 'text-[#6955E8] dark:text-[#C4B5FD]',
         },
         {
-          label: 'Content Generated',
+          label: t('statContent'),
           value:
             (stats.articles || 0) + (stats.titles || 0) + (stats.social || 0),
           icon: FileText,
@@ -215,14 +213,14 @@ export const DashboardPage = () => {
           textColor: 'text-[#27205C] dark:text-[#F5D0FE]',
         },
         {
-          label: 'Images Created',
+          label: t('statImages'),
           value: stats.images || 0,
           icon: ImageIcon,
           accent: 'from-[#67E8F9] to-[#6955E8]',
           textColor: 'text-[#27205C] dark:text-[#67E8F9]',
         },
         {
-          label: 'Recent Activity',
+          label: t('statActivity'),
           value: history.length,
           icon: Activity,
           accent: 'from-[#27205C] to-[#8B5CF6]',
@@ -234,72 +232,72 @@ export const DashboardPage = () => {
   const quickCreateTools = [
     {
       id: 'article',
-      name: 'Article Generator',
-      desc: 'Structured blog posts, guides, and publication-ready Markdown drafts.',
+      name: t('qcArticleTitle'),
+      desc: t('qcArticleDesc'),
       icon: BookOpen,
       path: '/article',
-      badge: 'Write',
+      badge: t('qcArticleBadge'),
       gradient: 'from-[#6955E8] to-[#27205C]',
       tint: 'from-[#6955E8]/10 to-transparent',
     },
     {
       id: 'titles',
-      name: 'Blog Title Generator',
-      desc: 'High-converting headline ideas, editorial hooks, and CTR angles.',
+      name: t('qcTitlesTitle'),
+      desc: t('qcTitlesDesc'),
       icon: Heading,
       path: '/titles',
-      badge: 'Ideate',
+      badge: t('qcTitlesBadge'),
       gradient: 'from-[#8B5CF6] to-[#F5D0FE]',
       tint: 'from-[#F5D0FE]/20 to-transparent dark:from-[#8B5CF6]/14',
     },
     {
       id: 'image',
-      name: 'Image Generator',
-      desc: 'Atmospheric visuals, editorial covers, and curated artistic styles.',
+      name: t('qcImageTitle'),
+      desc: t('qcImageDesc'),
       icon: ImageIcon,
       path: '/image',
-      badge: 'Visualize',
+      badge: t('qcImageBadge'),
       gradient: 'from-[#67E8F9] to-[#6955E8]',
       tint: 'from-[#67E8F9]/16 to-transparent',
     },
     {
       id: 'social',
-      name: 'Social Content',
-      desc: 'Tailored LinkedIn posts, X threads, Instagram carousels, and scripts.',
+      name: t('qcSocialTitle'),
+      desc: t('qcSocialDesc'),
       icon: Share2,
       path: '/social-pack',
-      badge: 'Publish',
+      badge: t('qcSocialBadge'),
       gradient: 'from-[#A78BFA] to-[#6955E8]',
       tint: 'from-[#C4B5FD]/18 to-transparent',
     },
     {
       id: 'seo',
-      name: 'SEO Studio',
-      desc: 'Keyword coverage insights, search metadata, and structure tuning.',
+      name: t('qcSeoTitle'),
+      desc: t('qcSeoDesc'),
       icon: Globe,
       path: '/seo-studio',
-      badge: 'Optimize',
+      badge: t('qcSeoBadge'),
       gradient: 'from-[#27205C] to-[#67E8F9]',
       tint: 'from-[#DCE5FF]/35 to-transparent dark:from-[#27205C]/30',
     },
     {
       id: 'background',
-      name: 'Background Remover',
-      desc: 'Isolate foreground subjects and export crisp transparent PNG cutouts.',
+      name: t('qcBgTitle'),
+      desc: t('qcBgDesc'),
       icon: Layers,
       path: '/background-remover',
-      badge: 'Refine',
+      badge: t('qcBgBadge'),
       gradient: 'from-[#6955E8] to-[#8B5CF6]',
       tint: 'from-[#6955E8]/12 to-transparent',
     },
   ];
 
   const workflowOptions = [
-    { id: 'article', label: 'Article', icon: BookOpen },
-    { id: 'titles', label: 'Blog Titles', icon: Heading },
-    { id: 'image', label: 'Hero Image', icon: ImageIcon },
-    { id: 'social', label: 'Social Posts', icon: Share2 },
-    { id: 'seo', label: 'SEO', icon: Globe },
+    { id: 'article', label: t('engineOptArticle'), icon: BookOpen },
+    { id: 'titles', label: t('engineOptTitles'), icon: Heading },
+    { id: 'image', label: t('engineOptImage'), icon: ImageIcon },
+    { id: 'social', label: t('engineOptSocial'), icon: Share2 },
+    { id: 'seo', label: t('engineOptSeo'), icon: Globe },
   ];
 
   return (
@@ -339,7 +337,7 @@ export const DashboardPage = () => {
             <span className="cf-gradient-text">{firstName}</span>
           </h1>
           <p className="text-xs sm:text-sm text-[#433D6B] dark:text-[#C7C4E2]">
-            Your creative workspace is ready. What will you bring to life today?
+            {t('dashWelcomeSubtitle')}
           </p>
         </div>
 
@@ -358,7 +356,7 @@ export const DashboardPage = () => {
           )}
           <Link to="/projects">
             <Button variant="outline" size="sm" icon={Plus} iconPosition="left">
-              New Project
+              {t('dashNewProject')}
             </Button>
           </Link>
         </div>
@@ -386,7 +384,7 @@ export const DashboardPage = () => {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md text-[11px] font-bold uppercase tracking-[0.16em] text-[#C4B5FD] border border-white/15">
                 <Wand2 className="w-3.5 h-3.5 text-[#67E8F9]" />
-                <span>Universal Creation Engine</span>
+                <span>{t('engineBadge')}</span>
               </div>
 
               {uploadedSourceName && (
@@ -410,10 +408,10 @@ export const DashboardPage = () => {
 
             <div className="space-y-1.5">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                Your next creation starts here.
+                {t('engineHeading')}
               </h2>
               <p className="text-xs sm:text-sm text-[#DCE5FF]/85 max-w-2xl">
-                Describe your idea and let AI help turn it into something extraordinary.
+                {t('engineSubtitle')}
               </p>
             </div>
 
@@ -432,7 +430,7 @@ export const DashboardPage = () => {
                           transition={{ duration: 0.35 }}
                           className="block leading-relaxed"
                         >
-                          {ROTATING_PLACEHOLDERS[placeholderIdx]}
+                          {rotatingPlaceholders[placeholderIdx]}
                         </motion.span>
                       </AnimatePresence>
                     </div>
@@ -451,7 +449,7 @@ export const DashboardPage = () => {
                   <div className="flex flex-wrap items-center gap-2">
                     <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#F4F1FF] text-xs font-medium transition-colors border border-white/12">
                       <FileText className="w-3.5 h-3.5 text-[#C4B5FD]" />
-                      <span>Document / PDF</span>
+                      <span>{t('engineAttachDoc')}</span>
                       <input
                         type="file"
                         accept=".txt,.pdf,.docx"
@@ -474,7 +472,7 @@ export const DashboardPage = () => {
 
                     <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#F4F1FF] text-xs font-medium transition-colors border border-white/12">
                       <ImageIcon className="w-3.5 h-3.5 text-[#67E8F9]" />
-                      <span>Image</span>
+                      <span>{t('engineAttachImage')}</span>
                       <input
                         type="file"
                         accept="image/*"
@@ -496,7 +494,7 @@ export const DashboardPage = () => {
 
                     <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#F4F1FF] text-xs font-medium transition-colors border border-white/12">
                       <Mic className="w-3.5 h-3.5 text-[#F5D0FE]" />
-                      <span>Audio</span>
+                      <span>{t('engineAttachAudio')}</span>
                       <input
                         type="file"
                         accept="audio/*"
@@ -522,7 +520,7 @@ export const DashboardPage = () => {
                     className="inline-flex items-center justify-center gap-2 h-10 px-6 rounded-xl bg-gradient-to-r from-[#6955E8] via-[#8B5CF6] to-[#67E8F9] text-white text-sm font-bold shadow-[0_10px_28px_-8px_rgba(105,85,232,0.85)] hover:opacity-95 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-45 disabled:hover:scale-100 transition-all"
                   >
                     <Sparkles className="w-4 h-4" />
-                    <span>Create</span>
+                    <span>{t('engineCreateBtn')}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -542,15 +540,15 @@ export const DashboardPage = () => {
                       <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[#C4B5FD]">
                         <span className="flex items-center gap-1.5">
                           <Sparkles className="w-3.5 h-3.5 text-[#67E8F9]" />
-                          AI Understood Intent
+                          {t('engineIntentHeader')}
                         </span>
                         <span className="text-[#DCE5FF]/75 capitalize tracking-normal font-medium">
-                          Ready to seed studio
+                          {t('engineIntentReady')}
                         </span>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                         <div className="p-2.5 rounded-xl bg-white/[0.06] border border-white/10">
-                          <span className="block text-[10px] text-[#C4B5FD]/75">Detected Topic</span>
+                          <span className="block text-[10px] text-[#C4B5FD]/75">{t('engineIntentTopic')}</span>
                           <span className="font-semibold text-white truncate block mt-0.5">
                             {promptInput
                               .replace(/turn|create|write|generate|article|about|for|image|social/gi, '')
@@ -596,7 +594,7 @@ export const DashboardPage = () => {
               {/* Recommended Output Pills */}
               <div className="flex flex-wrap items-center gap-2 pt-0.5">
                 <span className="text-xs font-medium text-[#DCE5FF]/80 mr-1">
-                  Recommended Output:
+                  {t('engineRecommended')}
                 </span>
                 {workflowOptions.map((opt) => {
                   const Icon = opt.icon;
@@ -641,7 +639,7 @@ export const DashboardPage = () => {
                     {stat.label}
                   </span>
                   <p className={`font-display text-2xl sm:text-3xl font-extrabold mt-1 ${stat.textColor}`}>
-                    <AnimatedCounter value={stat.value} />
+                    <AnimatedCounter value={stat.value} language={language} />
                   </p>
                 </div>
                 <div
@@ -659,10 +657,10 @@ export const DashboardPage = () => {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-xs font-bold text-[#27205C] dark:text-[#C4B5FD] uppercase tracking-[0.16em]">
-            Quick Create
+            {t('quickCreateTitle')}
           </h3>
           <span className="text-[11px] text-[#76709C] dark:text-[#8B8FB8]">
-            6 Connected Studios
+            {t('quickCreateSub')}
           </span>
         </div>
 
@@ -700,7 +698,7 @@ export const DashboardPage = () => {
                   </div>
 
                   <div className="mt-5 pt-3 border-t border-[#6955E8]/10 dark:border-[#C4B5FD]/12 flex items-center justify-between text-xs font-semibold text-[#6955E8] dark:text-[#C4B5FD]">
-                    <span>Open Tool</span>
+                    <span>{t('openToolBtn')}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </Link>
@@ -716,13 +714,13 @@ export const DashboardPage = () => {
         <div className="lg:col-span-5 space-y-3.5">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold text-[#27205C] dark:text-[#C4B5FD] uppercase tracking-[0.16em]">
-              Recent Projects
+              {t('recentProjectsTitle')}
             </h3>
             <Link
               to="/projects"
               className="text-xs font-semibold text-[#6955E8] dark:text-[#67E8F9] hover:underline"
             >
-              View All →
+              {t('viewAll')}
             </Link>
           </div>
 
@@ -755,8 +753,8 @@ export const DashboardPage = () => {
                           {p.name}
                         </h5>
                         <p className="text-[11px] text-[#76709C] dark:text-[#C7C4E2] truncate mt-0.5">
-                          {p.items?.length || 0} assets ·{' '}
-                          {new Date(p.updatedAt || p.createdAt).toLocaleDateString()}
+                          {p.items?.length || 0} {t('assetsCount')} ·{' '}
+                          {formatDate(p.updatedAt || p.createdAt, language)}
                         </p>
                       </div>
                     </div>
@@ -774,9 +772,9 @@ export const DashboardPage = () => {
               <div className="glass-panel rounded-2xl">
                 <EmptyState
                   icon={Folder}
-                  title="No projects yet"
-                  description="Group related articles, headlines, images, and cutouts inside a project."
-                  actionLabel="Create Project"
+                  title={t('noProjectsTitle')}
+                  description={t('noProjectsDesc')}
+                  actionLabel={t('createProjectBtn')}
                   onAction={() => navigate('/projects')}
                 />
               </div>
@@ -788,13 +786,13 @@ export const DashboardPage = () => {
         <div className="lg:col-span-7 space-y-3.5">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold text-[#27205C] dark:text-[#C4B5FD] uppercase tracking-[0.16em]">
-              Recent Activity
+              {t('recentActivityTitle')}
             </h3>
             <Link
               to="/history"
               className="text-xs font-semibold text-[#6955E8] dark:text-[#67E8F9] hover:underline"
             >
-              Full Library →
+              {t('fullLibrary')}
             </Link>
           </div>
 
@@ -852,7 +850,7 @@ export const DashboardPage = () => {
                             {toolName}
                           </span>
                           <span className="text-[10px] text-[#76709C] dark:text-[#8B8FB8]">
-                            {new Date(item.createdAt).toLocaleDateString()}
+                            {formatDate(item.createdAt, language)}
                           </span>
                         </div>
                         <p className="text-xs font-semibold text-[#11152B] dark:text-[#F4F1FF] truncate mt-0.5">
@@ -870,7 +868,7 @@ export const DashboardPage = () => {
                       }
                       className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F4F1FF] dark:bg-[#1C2244] text-[#27205C] dark:text-[#C4B5FD] hover:bg-[#6955E8] hover:text-white dark:hover:bg-[#6955E8] dark:hover:text-white transition-all shrink-0"
                     >
-                      Open
+                      {t('open')}
                     </Link>
                   </div>
                 );
@@ -879,9 +877,9 @@ export const DashboardPage = () => {
               <div className="glass-panel rounded-2xl">
                 <EmptyState
                   icon={Compass}
-                  title="No creations yet"
-                  description="Start a prompt in the Universal Creation Engine above or launch any AI tool."
-                  actionLabel="Start Creating"
+                  title={t('noCreationsTitle')}
+                  description={t('noCreationsDesc')}
+                  actionLabel={t('startCreatingBtn')}
                   onAction={() => navigate('/article')}
                 />
               </div>

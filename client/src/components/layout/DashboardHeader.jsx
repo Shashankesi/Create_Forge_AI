@@ -14,6 +14,7 @@ import {
   LogOut,
 } from 'lucide-react';
 import { Avatar } from '../common/Avatar';
+import { LanguageSwitcher } from '../common/LanguageSwitcher';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -21,7 +22,7 @@ import { useProject } from '../../context/ProjectContext';
 
 export const DashboardHeader = ({ onMenuClick, onOpenPalette }) => {
   const { user, logout } = useAuth();
-  const { language, setLanguage, t } = useLanguage();
+  const { t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const { projects, activeProject, setActiveProject, createQuickProject } = useProject();
   const location = useLocation();
@@ -54,15 +55,15 @@ export const DashboardHeader = ({ onMenuClick, onOpenPalette }) => {
     if (pathname.includes('/titles') || pathname.includes('/tools/titles')) return t('toolTitles');
     if (pathname.includes('/image') || pathname.includes('/tools/image')) return t('toolImage');
     if (pathname.includes('/background')) return t('toolBackground');
-    if (pathname.includes('/projects')) return 'Projects & Collections';
-    if (pathname.includes('/canvas')) return 'Creative Canvas';
-    if (pathname.includes('/brand-kit')) return 'Brand Kit';
-    if (pathname.includes('/seo-studio')) return 'SEO Studio';
-    if (pathname.includes('/social-pack')) return 'Social Content Pack';
+    if (pathname.includes('/projects')) return t('toolProjects');
+    if (pathname.includes('/canvas')) return t('toolCanvas');
+    if (pathname.includes('/brand-kit')) return t('toolBrandKit');
+    if (pathname.includes('/seo-studio')) return t('toolSeoStudio');
+    if (pathname.includes('/social-pack')) return t('toolSocial');
     if (pathname.includes('/quality-center')) return 'Quality Center';
     if (pathname.includes('/templates')) return 'Templates';
     if (pathname.includes('/export')) return 'Export Center';
-    if (pathname.includes('/favorites')) return 'Favorites';
+    if (pathname.includes('/favorites')) return t('toolFavorites');
     if (pathname.includes('/history')) return t('toolHistory');
     if (pathname.includes('/profile')) return t('toolProfile');
     if (pathname.includes('/settings')) return t('toolSettings');
@@ -115,7 +116,7 @@ export const DashboardHeader = ({ onMenuClick, onOpenPalette }) => {
               style={{ backgroundColor: activeProject?.color || '#6955E8' }}
             />
             <span className="truncate max-w-[110px] sm:max-w-[175px]">
-              {activeProject?.name || 'Select Project'}
+              {activeProject?.name || t('selectProject')}
             </span>
             <ChevronDown
               className={`w-3.5 h-3.5 text-[#76709C] dark:text-[#C4B5FD] transition-transform duration-200 ${
@@ -134,13 +135,13 @@ export const DashboardHeader = ({ onMenuClick, onOpenPalette }) => {
                 className="absolute left-0 mt-2 w-72 p-2.5 rounded-2xl bg-white/95 dark:bg-[#161B36]/95 backdrop-blur-xl border border-[#6955E8]/20 dark:border-[#C4B5FD]/22 shadow-2xl space-y-2 z-50"
               >
                 <div className="px-2 py-1 flex items-center justify-between text-[10px] font-bold text-[#76709C] dark:text-[#8B8FB8] uppercase tracking-[0.14em]">
-                  <span>Active Project</span>
+                  <span>{t('activeProjectLabel')}</span>
                   <Link
                     to="/projects"
                     onClick={() => setProjectMenuOpen(false)}
                     className="text-[#6955E8] dark:text-[#67E8F9] hover:underline capitalize tracking-normal"
                   >
-                    Manage →
+                    {t('manageProjects')}
                   </Link>
                 </div>
 
@@ -177,7 +178,7 @@ export const DashboardHeader = ({ onMenuClick, onOpenPalette }) => {
                     })
                   ) : (
                     <p className="px-2 py-3 text-[11px] text-[#76709C] dark:text-[#8B8FB8] text-center">
-                      No projects yet — create one below.
+                      {t('noProjectsYetShort')}
                     </p>
                   )}
                 </div>
@@ -192,7 +193,7 @@ export const DashboardHeader = ({ onMenuClick, onOpenPalette }) => {
                       type="text"
                       value={newProjectName}
                       onChange={(e) => setNewProjectName(e.target.value)}
-                      placeholder="+ New project name..."
+                      placeholder={t('newProjectPlaceholder')}
                       className="flex-1 px-3 py-1.5 text-xs rounded-xl bg-[#F4F1FF] dark:bg-[#11152B] border border-[#6955E8]/18 dark:border-[#C4B5FD]/22 text-[#11152B] dark:text-white placeholder-[#76709C] focus:outline-none focus:ring-2 focus:ring-[#6955E8]/35 focus:border-[#6955E8]"
                     />
                     <button
@@ -220,34 +221,15 @@ export const DashboardHeader = ({ onMenuClick, onOpenPalette }) => {
           title="Search or Run Command (Ctrl+K)"
         >
           <Search className="w-3.5 h-3.5 text-[#6955E8] dark:text-[#C4B5FD]" />
-          <span className="hidden md:inline font-medium">Search...</span>
+          <span className="hidden md:inline font-medium">{t('searchPlaceholder')}</span>
           <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-white/80 dark:bg-[#11152B]/80 text-[#433D6B] dark:text-[#C4B5FD] rounded-md font-mono border border-[#6955E8]/15 dark:border-[#C4B5FD]/20">
             Ctrl+K
           </kbd>
         </button>
 
-        {/* Language Switcher */}
-        <div className="hidden sm:flex items-center bg-[#F4F1FF]/90 dark:bg-[#1C2244]/80 p-0.5 rounded-full border border-[#6955E8]/15 dark:border-[#C4B5FD]/20 text-xs">
-          <button
-            onClick={() => setLanguage('en')}
-            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all ${
-              language === 'en'
-                ? 'bg-gradient-to-r from-[#6955E8] to-[#27205C] text-white shadow-xs'
-                : 'text-[#433D6B] dark:text-[#C7C4E2] hover:text-[#11152B] dark:hover:text-white'
-            }`}
-          >
-            EN
-          </button>
-          <button
-            onClick={() => setLanguage('hi')}
-            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all ${
-              language === 'hi'
-                ? 'bg-gradient-to-r from-[#6955E8] to-[#27205C] text-white shadow-xs'
-                : 'text-[#433D6B] dark:text-[#C7C4E2] hover:text-[#11152B] dark:hover:text-white'
-            }`}
-          >
-            हिंदी
-          </button>
+        {/* Animated 3-Language Switcher */}
+        <div className="hidden md:block">
+          <LanguageSwitcher size="xs" idPrefix="dash_header" />
         </div>
 
         {/* Theme Toggle */}

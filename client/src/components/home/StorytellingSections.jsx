@@ -27,13 +27,14 @@ import {
 } from '../common/MotionPrimitives';
 import { IllustrationFrame } from '../common/IllustrationFrame';
 import { BeforeAfterSlider } from './BeforeAfterSlider';
+import { useLanguage } from '../../context/LanguageContext';
 
 const VISUAL_STYLES = [
-  { name: 'Anime', gradient: 'from-[#A78BFA] via-[#F5D0FE] to-[#67E8F9]', note: 'Hand-painted warmth & pastel skies' },
-  { name: 'Cinematic', gradient: 'from-[#11152B] via-[#312E81] to-[#6D5AE6]', note: 'Dramatic volumetric lighting & depth' },
-  { name: 'Realistic', gradient: 'from-[#312E81] via-[#6D5AE6] to-[#E0E7FF]', note: 'Crisp studio photography & texture' },
-  { name: '3D Render', gradient: 'from-[#6D5AE6] via-[#A78BFA] to-[#67E8F9]', note: 'Soft global illumination & glass forms' },
-  { name: 'Minimal', gradient: 'from-[#E0E7FF] via-[#F5F3FF] to-[#F5D0FE]', note: 'Clean negative space & editorial calm' },
+  { name: 'Anime', gradient: 'from-[#C4B5FD] via-[#F5D0FE] to-[#67E8F9]', note: 'Hand-painted warmth & pastel skies' },
+  { name: 'Cinematic', gradient: 'from-[#11152B] via-[#27205C] to-[#6955E8]', note: 'Dramatic volumetric lighting & depth' },
+  { name: 'Realistic', gradient: 'from-[#27205C] via-[#6955E8] to-[#DCE5FF]', note: 'Crisp studio photography & texture' },
+  { name: '3D Render', gradient: 'from-[#6955E8] via-[#8B5CF6] to-[#67E8F9]', note: 'Soft global illumination & glass forms' },
+  { name: 'Minimal', gradient: 'from-[#DCE5FF] via-[#F4F1FF] to-[#F5D0FE]', note: 'Clean negative space & editorial calm' },
 ];
 
 const ARTICLE_LINES = [
@@ -44,16 +45,16 @@ const ARTICLE_LINES = [
 ];
 
 export const StorytellingSections = () => {
+  const { t } = useLanguage();
   const [selectedStyle, setSelectedStyle] = useState(VISUAL_STYLES[0]);
 
   return (
     <div className="space-y-24 sm:space-y-32 lg:space-y-40">
       {/* ─── SECTION A: IMAGINE ─── */}
       <section className="relative py-12 sm:py-16 overflow-x-clip">
-        {/* Dreamy ambient glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 left-1/4 w-96 h-96 rounded-full bg-[#C4B5FD]/30 dark:bg-[#6D5AE6]/20 blur-[110px]"
+          className="pointer-events-none absolute -top-20 left-1/4 w-96 h-96 rounded-full bg-[#C4B5FD]/30 dark:bg-[#6955E8]/20 blur-[110px]"
         />
         <div
           aria-hidden="true"
@@ -62,38 +63,35 @@ export const StorytellingSections = () => {
         <AmbientParticles count={10} />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Text Side */}
           <div className="lg:col-span-5 space-y-5 text-left">
             <Reveal>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-[11px] font-bold uppercase tracking-[0.16em] text-[#6D5AE6] dark:text-[#C4B5FD]">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-[11px] font-bold uppercase tracking-[0.16em] text-[#6955E8] dark:text-[#C4B5FD]">
                 <Cloud className="w-3.5 h-3.5" />
-                Chapter 01 · Imagine
+                {t('story1Badge')}
               </span>
             </Reveal>
 
             <Reveal delay={0.08}>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#11152B] dark:text-white leading-[1.12]">
-                Every Great Creation Starts With an{' '}
-                <span className="cf-gradient-text">Idea.</span>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#11152B] dark:text-white leading-[1.14]">
+                {t('story1TitleStart')}{' '}
+                <span className="cf-gradient-text">{t('story1TitleHighlight')}</span>
               </h2>
             </Reveal>
 
             <Reveal delay={0.14}>
               <p className="text-sm sm:text-base text-[#433D6B] dark:text-[#C7C4E2] leading-relaxed">
-                Step into a calm, sunlit creative space where rough sparks become vivid concepts.
-                Capture prompts, explore narrative moods, and let intelligent tools shape the horizon
-                without getting in your way.
+                {t('story1Desc')}
               </p>
             </Reveal>
 
             <Reveal delay={0.2}>
               <div className="flex flex-wrap gap-2.5 pt-2">
-                {['Sunlit clarity', 'Guided prompts', 'Creative momentum'].map((chip) => (
+                {[t('story1Chip1'), t('story1Chip2'), t('story1Chip3')].map((chip) => (
                   <span
                     key={chip}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/80 dark:bg-[#171D3B]/80 border border-[#6D5AE6]/15 dark:border-[#A78BFA]/20 text-[#312E81] dark:text-[#E0E7FF]"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/80 dark:bg-[#171D3B]/80 border border-[#6955E8]/15 dark:border-[#C4B5FD]/20 text-[#27205C] dark:text-[#DCE5FF]"
                   >
-                    <Star className="w-3 h-3 text-[#6D5AE6] dark:text-[#67E8F9]" />
+                    <Star className="w-3 h-3 text-[#6955E8] dark:text-[#67E8F9]" />
                     {chip}
                   </span>
                 ))}
@@ -101,7 +99,6 @@ export const StorytellingSections = () => {
             </Reveal>
           </div>
 
-          {/* Illustration Side with Parallax & Floating Clouds */}
           <div className="lg:col-span-7 relative">
             <ParallaxLayer offset={24}>
               <Reveal scale={0.96}>
@@ -115,15 +112,15 @@ export const StorytellingSections = () => {
               className="hidden sm:block absolute -top-5 -left-6 z-20"
             >
               <div className="glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#A78BFA] to-[#F5D0FE] flex items-center justify-center text-[#312E81]">
+                <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#C4B5FD] to-[#F5D0FE] flex items-center justify-center text-[#27205C]">
                   <Sparkles className="w-4 h-4" />
                 </span>
                 <div className="text-left">
                   <p className="text-[11px] font-bold text-[#11152B] dark:text-white leading-none">
-                    Idea Spark
+                    {t('story1FloatTitle')}
                   </p>
                   <p className="text-[10px] text-[#76709C] dark:text-[#C7C4E2] mt-0.5">
-                    Ready to explore
+                    {t('story1FloatSub')}
                   </p>
                 </div>
               </div>
@@ -136,9 +133,9 @@ export const StorytellingSections = () => {
               className="hidden sm:block absolute -bottom-5 -right-4 z-20"
             >
               <div className="glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-2">
-                <Cloud className="w-4 h-4 text-[#6D5AE6] dark:text-[#67E8F9]" />
-                <span className="text-xs font-semibold text-[#312E81] dark:text-[#E0E7FF]">
-                  Soft pastel atmosphere
+                <Cloud className="w-4 h-4 text-[#6955E8] dark:text-[#67E8F9]" />
+                <span className="text-xs font-semibold text-[#27205C] dark:text-[#DCE5FF]">
+                  {t('story1FloatMood')}
                 </span>
               </div>
             </FloatingElement>
@@ -150,19 +147,16 @@ export const StorytellingSections = () => {
       <section className="relative py-12 sm:py-16 overflow-x-clip">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 right-0 bg-gradient-to-b from-transparent via-[#E0E7FF]/45 to-transparent dark:via-[#312E81]/20"
+          className="pointer-events-none absolute inset-y-0 left-0 right-0 bg-gradient-to-b from-transparent via-[#DCE5FF]/45 to-transparent dark:via-[#27205C]/25"
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Interactive Writing Showcase Left */}
           <div className="lg:col-span-7 order-2 lg:order-1 relative space-y-5">
             <Reveal scale={0.96}>
               <IllustrationFrame slot="create" variant="desk" />
             </Reveal>
 
-            {/* Floating Interactive Article & Title Preview Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:-mt-8 relative z-20 sm:px-4">
-              {/* Article Draft Card */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -171,11 +165,11 @@ export const StorytellingSections = () => {
                 className="sm:col-span-7 glass-panel rounded-2xl p-4 space-y-2.5 text-left"
               >
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#6D5AE6] dark:text-[#C4B5FD]">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#6955E8] dark:text-[#C4B5FD]">
                     <FileText className="w-3.5 h-3.5" />
-                    AI Article Preview
+                    {t('story2PreviewArticle')}
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#E0E7FF] dark:bg-[#6D5AE6]/30 text-[#312E81] dark:text-[#E0E7FF]">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#DCE5FF] dark:bg-[#6955E8]/30 text-[#27205C] dark:text-[#DCE5FF]">
                     Markdown
                   </span>
                 </div>
@@ -195,7 +189,6 @@ export const StorytellingSections = () => {
                 </div>
               </motion.div>
 
-              {/* Blog Titles Card */}
               <motion.div
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -203,9 +196,9 @@ export const StorytellingSections = () => {
                 transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
                 className="sm:col-span-5 glass-panel rounded-2xl p-4 space-y-2.5 text-left"
               >
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#312E81] dark:text-[#F5D0FE]">
-                  <Heading className="w-3.5 h-3.5 text-[#6D5AE6] dark:text-[#F5D0FE]" />
-                  Blog Title Angles
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#27205C] dark:text-[#F5D0FE]">
+                  <Heading className="w-3.5 h-3.5 text-[#6955E8] dark:text-[#F5D0FE]" />
+                  {t('story2PreviewTitles')}
                 </span>
                 <div className="space-y-1.5 text-[11px] text-[#433D6B] dark:text-[#C7C4E2]">
                   {[
@@ -215,7 +208,7 @@ export const StorytellingSections = () => {
                   ].map((title, i) => (
                     <div
                       key={i}
-                      className="px-2.5 py-1.5 rounded-lg bg-[#F5F3FF]/90 dark:bg-[#11152B]/65 border border-[#6D5AE6]/12 dark:border-[#A78BFA]/15 leading-snug"
+                      className="px-2.5 py-1.5 rounded-lg bg-[#F4F1FF]/90 dark:bg-[#11152B]/65 border border-[#6955E8]/12 dark:border-[#C4B5FD]/15 leading-snug"
                     >
                       {title}
                     </div>
@@ -225,39 +218,32 @@ export const StorytellingSections = () => {
             </div>
           </div>
 
-          {/* Copy Side Right */}
           <div className="lg:col-span-5 order-1 lg:order-2 space-y-5 text-left">
             <Reveal>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-[11px] font-bold uppercase tracking-[0.16em] text-[#6D5AE6] dark:text-[#F5D0FE]">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-[11px] font-bold uppercase tracking-[0.16em] text-[#6955E8] dark:text-[#F5D0FE]">
                 <FileText className="w-3.5 h-3.5" />
-                Chapter 02 · Create
+                {t('story2Badge')}
               </span>
             </Reveal>
 
             <Reveal delay={0.08}>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#11152B] dark:text-white leading-[1.12]">
-                Turn Your Thoughts Into Something{' '}
-                <span className="cf-gradient-text">Extraordinary.</span>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#11152B] dark:text-white leading-[1.14]">
+                {t('story2TitleStart')}{' '}
+                <span className="cf-gradient-text">{t('story2TitleHighlight')}</span>
               </h2>
             </Reveal>
 
             <Reveal delay={0.14}>
               <p className="text-sm sm:text-base text-[#433D6B] dark:text-[#C7C4E2] leading-relaxed">
-                Draft well-structured articles in clean Markdown and brainstorm magnetic blog
-                titles tailored to your voice and audience — then send your headline straight into
-                the article studio with one click.
+                {t('story2Desc')}
               </p>
             </Reveal>
 
             <Reveal delay={0.2}>
-              <ul className="space-y-2.5 text-sm text-[#312E81] dark:text-[#E0E7FF]">
-                {[
-                  'Full-length structured articles with tone & depth control',
-                  'Catchy editorial headline variations across categories',
-                  'Seamless Title → Article → Cover Image workflow',
-                ].map((item) => (
+              <ul className="space-y-2.5 text-sm text-[#27205C] dark:text-[#DCE5FF]">
+                {[t('story2Bullet1'), t('story2Bullet2'), t('story2Bullet3')].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#6D5AE6] dark:text-[#67E8F9] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#6955E8] dark:text-[#67E8F9] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -268,17 +254,17 @@ export const StorytellingSections = () => {
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <Link
                   to="/article"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#6D5AE6] dark:text-[#67E8F9] hover:gap-2.5 transition-all"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#6955E8] dark:text-[#67E8F9] hover:gap-2.5 transition-all"
                 >
-                  <span>Try Article Generator</span>
+                  <span>{t('story2LinkArticle')}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <span className="text-[#C4B5FD]">•</span>
                 <Link
                   to="/titles"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#312E81] dark:text-[#C4B5FD] hover:gap-2.5 transition-all"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#27205C] dark:text-[#C4B5FD] hover:gap-2.5 transition-all"
                 >
-                  <span>Explore Blog Titles</span>
+                  <span>{t('story2LinkTitles')}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -291,31 +277,29 @@ export const StorytellingSections = () => {
       <section className="relative py-12 sm:py-16 overflow-x-clip">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[48rem] h-[28rem] rounded-full bg-gradient-to-r from-[#6D5AE6]/15 via-[#F5D0FE]/20 to-[#67E8F9]/15 blur-[110px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[48rem] h-[28rem] rounded-full bg-gradient-to-r from-[#6955E8]/15 via-[#F5D0FE]/20 to-[#67E8F9]/15 blur-[110px]"
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl mx-auto text-center space-y-4">
             <Reveal>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-[11px] font-bold uppercase tracking-[0.16em] text-[#6D5AE6] dark:text-[#67E8F9]">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-[11px] font-bold uppercase tracking-[0.16em] text-[#6955E8] dark:text-[#67E8F9]">
                 <ImageIcon className="w-3.5 h-3.5" />
-                Chapter 03 · Visualize
+                {t('story3Badge')}
               </span>
             </Reveal>
             <Reveal delay={0.08}>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#11152B] dark:text-white leading-[1.12]">
-                Give Your Imagination a{' '}
-                <span className="cf-gradient-text">Visual Identity.</span>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#11152B] dark:text-white leading-[1.14]">
+                {t('story3TitleStart')}{' '}
+                <span className="cf-gradient-text">{t('story3TitleHighlight')}</span>
               </h2>
             </Reveal>
             <Reveal delay={0.14}>
               <p className="text-sm sm:text-base text-[#433D6B] dark:text-[#C7C4E2] leading-relaxed">
-                Paint atmospheric scenes, editorial covers, and custom aspect-ratio visuals from a
-                single sentence. Switch styles effortlessly to match every story.
+                {t('story3Desc')}
               </p>
             </Reveal>
 
-            {/* Interactive Style Mood Pills */}
             <Reveal delay={0.2}>
               <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
                 {VISUAL_STYLES.map((style) => {
@@ -326,8 +310,8 @@ export const StorytellingSections = () => {
                       onClick={() => setSelectedStyle(style)}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
                         active
-                          ? 'bg-gradient-to-r from-[#6D5AE6] to-[#312E81] text-white border-transparent shadow-glow-violet'
-                          : 'bg-white/75 dark:bg-[#171D3B]/75 text-[#433D6B] dark:text-[#C7C4E2] border-[#6D5AE6]/15 dark:border-[#A78BFA]/20 hover:border-[#6D5AE6]/40'
+                          ? 'bg-gradient-to-r from-[#6955E8] to-[#27205C] text-white border-transparent shadow-glow-violet'
+                          : 'bg-white/75 dark:bg-[#171D3B]/75 text-[#433D6B] dark:text-[#C7C4E2] border-[#6955E8]/15 dark:border-[#C4B5FD]/20 hover:border-[#6955E8]/40'
                       }`}
                     >
                       {style.name}
@@ -338,19 +322,17 @@ export const StorytellingSections = () => {
             </Reveal>
           </div>
 
-          {/* Large Illustrated Canvas Showcase */}
           <div className="relative">
             <ParallaxLayer offset={20}>
               <Reveal scale={0.95} duration={0.8}>
                 <IllustrationFrame slot="visualize" variant="gallery">
-                  {/* Subtle mood tint overlay on top-right corner */}
                   <div className="absolute bottom-4 left-4 right-4 sm:right-auto z-20 glass-panel rounded-2xl px-4 py-3 flex items-center gap-3 max-w-xs">
                     <span
                       className={`w-9 h-9 rounded-xl bg-gradient-to-br ${selectedStyle.gradient} shrink-0 border border-white/40 shadow-sm`}
                     />
                     <div className="text-left min-w-0">
                       <p className="text-xs font-bold text-[#11152B] dark:text-white leading-none">
-                        {selectedStyle.name} Mood
+                        {selectedStyle.name} {t('story3MoodLabel')}
                       </p>
                       <p className="text-[11px] text-[#76709C] dark:text-[#C7C4E2] mt-1 truncate">
                         {selectedStyle.note}
@@ -361,19 +343,18 @@ export const StorytellingSections = () => {
               </Reveal>
             </ParallaxLayer>
 
-            {/* Floating Preview Card */}
             <FloatingElement
               amplitude={9}
               duration={7.2}
               className="hidden md:block absolute -top-6 right-8 z-20"
             >
               <div className="glass-panel rounded-2xl p-3 flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#6D5AE6] to-[#67E8F9] text-white flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#6955E8] to-[#67E8F9] text-white flex items-center justify-center">
                   <Wand2 className="w-4 h-4" />
                 </div>
                 <div className="text-left pr-1">
                   <p className="text-[11px] font-bold text-[#11152B] dark:text-white leading-none">
-                    Custom Ratios
+                    {t('story3RatiosTitle')}
                   </p>
                   <p className="text-[10px] text-[#76709C] dark:text-[#C7C4E2] mt-0.5">
                     1:1 · 16:9 · 9:16 · 4:3
@@ -390,30 +371,29 @@ export const StorytellingSections = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-5 space-y-5 text-left">
             <Reveal>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-[11px] font-bold uppercase tracking-[0.16em] text-[#6D5AE6] dark:text-[#C4B5FD]">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-[11px] font-bold uppercase tracking-[0.16em] text-[#6955E8] dark:text-[#C4B5FD]">
                 <Layers className="w-3.5 h-3.5" />
-                Chapter 04 · Refine
+                {t('story4Badge')}
               </span>
             </Reveal>
             <Reveal delay={0.08}>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#11152B] dark:text-white leading-[1.12]">
-                Perfect Every{' '}
-                <span className="cf-gradient-text">Detail.</span>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#11152B] dark:text-white leading-[1.14]">
+                {t('story4TitleStart')}{' '}
+                <span className="cf-gradient-text">{t('story4TitleHighlight')}</span>
               </h2>
             </Reveal>
             <Reveal delay={0.14}>
               <p className="text-sm sm:text-base text-[#433D6B] dark:text-[#C7C4E2] leading-relaxed">
-                Lift subjects effortlessly from busy backgrounds and export crisp, transparent PNG
-                cutouts ready for hero banners, thumbnails, presentations, and social graphics.
+                {t('story4Desc')}
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <Link
                 to="/background-remover"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/80 dark:bg-[#171D3B]/80 border border-[#6D5AE6]/20 dark:border-[#A78BFA]/25 text-xs sm:text-sm font-semibold text-[#312E81] dark:text-[#E0E7FF] hover:border-[#6D5AE6]/50 hover:shadow-glow-violet transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/80 dark:bg-[#171D3B]/80 border border-[#6955E8]/20 dark:border-[#C4B5FD]/25 text-xs sm:text-sm font-semibold text-[#27205C] dark:text-[#DCE5FF] hover:border-[#6955E8]/50 hover:shadow-glow-violet transition-all"
               >
-                <span>Open Background Remover</span>
-                <ArrowRight className="w-4 h-4 text-[#6D5AE6] dark:text-[#67E8F9]" />
+                <span>{t('story4Cta')}</span>
+                <ArrowRight className="w-4 h-4 text-[#6955E8] dark:text-[#67E8F9]" />
               </Link>
             </Reveal>
           </div>
@@ -431,21 +411,20 @@ export const StorytellingSections = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl mx-auto text-center space-y-4">
             <Reveal>
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-[11px] font-bold uppercase tracking-[0.16em] text-[#6D5AE6] dark:text-[#F5D0FE]">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-[11px] font-bold uppercase tracking-[0.16em] text-[#6955E8] dark:text-[#F5D0FE]">
                 <Compass className="w-3.5 h-3.5" />
-                Chapter 05 · CreateForge Experience
+                {t('story5Badge')}
               </span>
             </Reveal>
             <Reveal delay={0.08}>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#11152B] dark:text-white leading-[1.12]">
-                Everything You Need.{' '}
-                <span className="cf-gradient-text">One Creative Workspace.</span>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#11152B] dark:text-white leading-[1.14]">
+                {t('story5TitleStart')}{' '}
+                <span className="cf-gradient-text">{t('story5TitleHighlight')}</span>
               </h2>
             </Reveal>
             <Reveal delay={0.14}>
               <p className="text-sm sm:text-base text-[#433D6B] dark:text-[#C7C4E2] leading-relaxed">
-                Your writing, visuals, cutouts, projects, and saved history stay connected inside
-                one unified sanctuary built for flow.
+                {t('story5Desc')}
               </p>
             </Reveal>
           </div>
@@ -458,27 +437,27 @@ export const StorytellingSections = () => {
             {[
               {
                 icon: FolderKanban,
-                title: 'Unified Projects',
-                desc: 'Keep articles, headlines, images, and cutouts neatly grouped.',
-                accent: 'from-[#6D5AE6] to-[#312E81]',
+                title: t('story5Card1Title'),
+                desc: t('story5Card1Desc'),
+                accent: 'from-[#6955E8] to-[#27205C]',
               },
               {
                 icon: Globe,
-                title: 'SEO & Structure',
-                desc: 'Organize drafts with clean Markdown and search-ready framing.',
-                accent: 'from-[#A78BFA] to-[#6D5AE6]',
+                title: t('story5Card2Title'),
+                desc: t('story5Card2Desc'),
+                accent: 'from-[#8B5CF6] to-[#6955E8]',
               },
               {
                 icon: Share2,
-                title: 'Connected Tools',
-                desc: 'Flow directly from blog titles into articles and cover visuals.',
-                accent: 'from-[#F5D0FE] to-[#A78BFA]',
+                title: t('story5Card3Title'),
+                desc: t('story5Card3Desc'),
+                accent: 'from-[#F5D0FE] to-[#8B5CF6]',
               },
               {
                 icon: Sparkles,
-                title: 'Bilingual Interface',
-                desc: 'Create seamlessly in both English and Hindi across light & dark modes.',
-                accent: 'from-[#67E8F9] to-[#6D5AE6]',
+                title: t('story5Card4Title'),
+                desc: t('story5Card4Desc'),
+                accent: 'from-[#67E8F9] to-[#6955E8]',
               },
             ].map((item) => {
               const Icon = item.icon;

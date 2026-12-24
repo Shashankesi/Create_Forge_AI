@@ -233,10 +233,10 @@ export const HistoryPage = ({ initialTab = 'all' }) => {
           </div>
           <div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#11152B] dark:text-white font-display">
-              Creative Library
+              {t('historyTitle')}
             </h2>
             <p className="text-xs text-[#433D6B] dark:text-[#C7C4E2] mt-0.5">
-              Centralized repository for articles, visuals, headlines, and saved creations.
+              {t('historySubtitle')}
             </p>
           </div>
         </div>

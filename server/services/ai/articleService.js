@@ -3,6 +3,7 @@ const grokService = require('./grokService');
 const promptUnderstandingService = require('./promptUnderstandingService');
 const structuredOutputService = require('./structuredOutputService');
 const articleCritic = require('./articleCritic');
+const { getLanguageInstruction } = require('../../utils/languageInstructions');
 
 /**
  * CreateForge AI — Intelligent Article Service 3.0
@@ -27,8 +28,10 @@ class ArticleService {
     brandContext = null,
     sourceContext = '',
     projectId = null,
+    outputLanguage = 'en',
   }) {
     const startTime = Date.now();
+    const languageInstruction = getLanguageInstruction(outputLanguage);
 
     // 1. Topic Normalization & Intent Understanding
     const normalized = promptUnderstandingService.normalize(rawTopic, { articleType });
@@ -83,7 +86,7 @@ USER TOPIC: "${normalizedTopic}"
 ARTICLE TYPE: ${finalArticleType}
 TARGET AUDIENCE: ${targetAudience}
 TONE: ${tone}
-
+${languageInstruction}
 1. ABSOLUTE TOPIC GROUNDING:
    - The USER TOPIC ("${normalizedTopic}") is the absolute semantic anchor of this entire article.
    - Every heading, section, paragraph, scenario, recommendation, and conclusion must remain 100% focused on "${normalizedTopic}".

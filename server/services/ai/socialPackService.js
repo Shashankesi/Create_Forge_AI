@@ -1,4 +1,5 @@
 const aiOrchestrator = require('./aiOrchestrator');
+const { getLanguageInstruction } = require('../../utils/languageInstructions');
 
 /**
  * Social Content Pack Engine
@@ -12,9 +13,12 @@ class SocialPackService {
     targetAudience = 'Creators & Professionals',
     tone = 'Engaging & Authoritative',
     brandVoice = 'Visionary',
+    outputLanguage = 'en',
   }) {
+    const languageInstruction = getLanguageInstruction(outputLanguage);
     const prompt = `You are a world-class Social Media Content Director.
 Create a complete, high-converting Social Media Pack based on the following material:
+${languageInstruction}
 
 Topic: "${topic || articleTitle}"
 Article Title: "${articleTitle || topic}"

@@ -81,7 +81,7 @@ const cleanArticleContent = (text) => {
 };
 
 export const ArticleGeneratorPage = () => {
-  const { t } = useLanguage();
+  const { t, outputLanguage } = useLanguage();
   const { showToast } = useToast();
   const location = useLocation();
   const navigate = useNavigate();
@@ -305,6 +305,7 @@ export const ArticleGeneratorPage = () => {
         outline: activeOutlineSections,
         researchMode,
         sourceContext: sourceMaterial.trim(),
+        outputLanguage,
         advancedOptions: {
           brandKit: applyBrandKit ? userBrandKit : undefined,
         },

@@ -43,10 +43,10 @@ export const ProfilePage = () => {
   const strength = calculatePasswordStrength(newPassword);
 
   const getStrengthMeta = (s) => {
-    if (s <= 25) return { label: 'Weak', bar: 'bg-rose-500', text: 'text-rose-500' };
-    if (s <= 50) return { label: 'Fair', bar: 'bg-amber-500', text: 'text-amber-500' };
-    if (s <= 75) return { label: 'Good', bar: 'bg-[#6955E8]', text: 'text-[#6955E8] dark:text-[#C4B5FD]' };
-    return { label: 'Strong', bar: 'bg-emerald-500', text: 'text-emerald-600 dark:text-emerald-400' };
+    if (s <= 25) return { label: t('strengthWeak'), bar: 'bg-rose-500', text: 'text-rose-500' };
+    if (s <= 50) return { label: t('strengthFair'), bar: 'bg-amber-500', text: 'text-amber-500' };
+    if (s <= 75) return { label: t('strengthGood'), bar: 'bg-[#6955E8]', text: 'text-[#6955E8] dark:text-[#C4B5FD]' };
+    return { label: t('strengthStrong'), bar: 'bg-emerald-500', text: 'text-emerald-600 dark:text-emerald-400' };
   };
 
   const handlePasswordSubmit = async (e) => {
@@ -120,7 +120,7 @@ export const ProfilePage = () => {
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[11px] font-semibold text-emerald-200">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              Verified Active
+              {t('verifiedActive')}
             </div>
           </div>
 
@@ -165,7 +165,7 @@ export const ProfilePage = () => {
               <div className="p-3.5 rounded-2xl bg-[#F4F1FF]/80 dark:bg-[#11152B]/60 border border-[#6955E8]/12 dark:border-[#C4B5FD]/15 space-y-1">
                 <span className="flex items-center gap-1.5 text-[#76709C] dark:text-[#8B8FB8] text-[11px] font-medium">
                   <Calendar className="w-3.5 h-3.5 text-[#6955E8] dark:text-[#C4B5FD]" />
-                  Member Since
+                  {t('memberSince')}
                 </span>
                 <span className="text-sm font-bold text-[#11152B] dark:text-white block">
                   {user?.createdAt
@@ -174,17 +174,17 @@ export const ProfilePage = () => {
                         month: 'long',
                         day: 'numeric',
                       })
-                    : 'Recent'}
+                    : '—'}
                 </span>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-[#F4F1FF]/80 dark:bg-[#11152B]/60 border border-[#6955E8]/12 dark:border-[#C4B5FD]/15 space-y-1">
                 <span className="text-[#76709C] dark:text-[#8B8FB8] text-[11px] font-medium block">
-                  Account Status
+                  {t('accountStatus')}
                 </span>
                 <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" />
-                  Verified Active
+                  {t('verifiedActive')}
                 </span>
               </div>
             </div>
@@ -198,7 +198,7 @@ export const ProfilePage = () => {
               </h4>
               <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                Encrypted
+                {t('encryptedBadge')}
               </span>
             </div>
 

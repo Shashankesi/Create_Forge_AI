@@ -35,7 +35,7 @@ import { aiService } from '../services/aiService';
 import { projectService } from '../services/projectService';
 
 export const TitleGeneratorPage = () => {
-  const { t } = useLanguage();
+  const { t, outputLanguage } = useLanguage();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -145,6 +145,7 @@ export const TitleGeneratorPage = () => {
         targetAudience,
         tone,
         count: Number(count),
+        outputLanguage,
       });
 
       if (res.success && res.data) {
