@@ -83,7 +83,7 @@ export const Sidebar = ({
   ];
 
   const renderSidebarContent = (isCollapsed = false, isMobile = false) => (
-    <div className="flex flex-col h-full bg-white/85 dark:bg-[#11152B]/90 backdrop-blur-xl border-r border-[#6955E8]/15 dark:border-[#C4B5FD]/15 shadow-[4px_0_32px_-16px_rgba(39,32,92,0.12)] transition-colors select-none">
+    <div className="flex flex-col h-full bg-white/75 dark:bg-[#11152B]/78 backdrop-blur-xl border-r border-[#6955E8]/15 dark:border-[#C4B5FD]/15 shadow-[4px_0_32px_-16px_rgba(39,32,92,0.12)] transition-colors select-none">
       {/* Header */}
       <div
         className={`h-16 flex items-center border-b border-[#6955E8]/12 dark:border-[#C4B5FD]/12 ${

@@ -201,21 +201,19 @@
   background-size: 200% 200%;
 }
 
-/* Dreamy Atmospheric Canvas Backgrounds */
+/* Dreamy Atmospheric Canvas Backgrounds (softened so global InteractiveBackground shines through) */
 .hero-glow-bg {
   background-image:
-    radial-gradient(ellipse 70% 50% at 50% -6%, rgba(109, 90, 230, 0.20) 0%, transparent 62%),
-    radial-gradient(circle at 12% 18%, rgba(245, 208, 254, 0.45) 0%, transparent 38%),
-    radial-gradient(circle at 88% 12%, rgba(103, 232, 249, 0.28) 0%, transparent 34%),
-    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(224, 231, 255, 0.55) 0%, transparent 65%);
+    radial-gradient(ellipse 70% 45% at 50% -6%, rgba(105, 85, 232, 0.10) 0%, transparent 62%),
+    radial-gradient(circle at 12% 18%, rgba(245, 208, 254, 0.22) 0%, transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(103, 232, 249, 0.14) 0%, transparent 34%);
 }
 
 .dark .hero-glow-bg {
   background-image:
-    radial-gradient(ellipse 75% 55% at 50% -8%, rgba(109, 90, 230, 0.32) 0%, transparent 65%),
-    radial-gradient(circle at 14% 20%, rgba(167, 139, 250, 0.16) 0%, transparent 40%),
-    radial-gradient(circle at 88% 14%, rgba(103, 232, 249, 0.16) 0%, transparent 36%),
-    radial-gradient(ellipse 65% 40% at 50% 100%, rgba(49, 46, 129, 0.36) 0%, transparent 70%);
+    radial-gradient(ellipse 75% 50% at 50% -8%, rgba(105, 85, 232, 0.18) 0%, transparent 65%),
+    radial-gradient(circle at 14% 20%, rgba(167, 139, 250, 0.10) 0%, transparent 40%),
+    radial-gradient(circle at 88% 14%, rgba(103, 232, 249, 0.10) 0%, transparent 36%);
 }
 
 /* Subtle dot/grid texture for storytelling atmosphere */

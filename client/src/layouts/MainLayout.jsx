@@ -15,7 +15,7 @@ export const MainLayout = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F3FF] dark:bg-[#11152B] text-[#11152B] dark:text-[#F5F3FF] transition-colors duration-300">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#11152B] dark:text-[#F5F3FF] transition-colors duration-300">
       <Navbar />
       <main className="flex-1">
         <Outlet />

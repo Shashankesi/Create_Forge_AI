@@ -16,6 +16,7 @@ import { ProtectedRoute } from './components/routing/ProtectedRoute';
 import { PageLoader } from './components/common/PageLoader';
 import { OnboardingModal } from './components/common/OnboardingModal';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { InteractiveBackground } from './components/common/InteractiveBackground';
 
 // Eagerly loaded public pages
 import { LandingPage } from './pages/LandingPage';
@@ -85,9 +86,11 @@ export const App = () => {
           <AuthProvider>
             <ToastProvider>
               <ProjectProvider>
+                <InteractiveBackground />
                 <OnboardingModal />
-                <ErrorBoundary>
-                  <Suspense fallback={<PageLoader message="Preparing your creative workspace..." />}>
+                <div className="relative z-10 min-h-screen">
+                  <ErrorBoundary>
+                    <Suspense fallback={<PageLoader message="Preparing your creative workspace..." />}>
                     <Routes>
                       {/* Public Marketing & Auth Routes */}
                       <Route element={<MainLayout />}>
@@ -178,8 +181,9 @@ export const App = () => {
                       {/* 404 Fallback */}
                       <Route path="*" element={<Navigate to="/404" replace />} />
                     </Routes>
-                  </Suspense>
-                </ErrorBoundary>
+                    </Suspense>
+                  </ErrorBoundary>
+                </div>
               </ProjectProvider>
             </ToastProvider>
           </AuthProvider>

@@ -1,22 +1,103 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Search,
+  BookOpen,
+  Heading,
+  Image as ImageIcon,
+  Share2,
+  Globe,
+  Layers,
+  Folder,
+  History,
+  Heart,
+  Palette,
+  Languages,
+  Sun,
+  Moon,
+  ArrowRight,
+  Sparkles,
+  LayoutDashboard,
+} from 'lucide-react';
 import { searchService } from '../../services/searchService';
+import { useLanguage } from '../../context/LanguageContext';
+import { useTheme } from '../../context/ThemeContext';
 
 export const CommandPaletteModal = ({ isOpen, onClose }) => {
+  const { language, setLanguage, t } = useLanguage();
+  const { resolvedTheme, toggleTheme } = useTheme();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef(null);
   const navigate = useNavigate();
 
+  const quickActions = useMemo(
+    () => [
+      { id: 'dash', title: t('navDashboard'), category: t('menuWorkspace'), icon: LayoutDashboard, action: () => navigate('/dashboard') },
+      { id: 'article', title: t('toolArticle'), category: t('menuCreate'), icon: BookOpen, action: () => navigate('/article') },
+      { id: 'titles', title: t('toolTitles'), category: t('menuCreate'), icon: Heading, action: () => navigate('/titles') },
+      { id: 'image', title: t('toolImage'), category: t('menuCreate'), icon: ImageIcon, action: () => navigate('/image') },
+      { id: 'social', title: t('toolSocial'), category: t('menuCreate'), icon: Share2, action: () => navigate('/social-pack') },
+      { id: 'seo', title: t('toolSeoStudio'), category: t('menuOptimize'), icon: Globe, action: () => navigate('/seo-studio') },
+      { id: 'bg', title: t('toolBackground'), category: t('menuOptimize'), icon: Layers, action: () => navigate('/background-remover') },
+      { id: 'projects', title: t('toolProjects'), category: t('menuLibrary'), icon: Folder, action: () => navigate('/projects') },
+      { id: 'history', title: t('toolHistory'), category: t('menuLibrary'), icon: History, action: () => navigate('/history') },
+      { id: 'favorites', title: t('toolFavorites'), category: t('menuLibrary'), icon: Heart, action: () => navigate('/favorites') },
+      { id: 'brand', title: t('toolBrandKit'), category: t('menuBrand'), icon: Palette, action: () => navigate('/brand-kit') },
+      { id: 'theme', title: t('cmdToggleTheme'), category: t('toolSettings'), icon: resolvedTheme === 'dark' ? Sun : Moon, action: () => toggleTheme() },
+      { id: 'lang_en', title: 'English (EN)', category: t('cmdSwitchLang'), icon: Languages, active: language === 'en', action: () => setLanguage('en') },
+      { id: 'lang_hi', title: 'हिन्दी (Hindi)', category: t('cmdSwitchLang'), icon: Languages, active: language === 'hi', action: () => setLanguage('hi') },
+      { id: 'lang_hg', title: 'Hinglish (EN + हि)', category: t('cmdSwitchLang'), icon: Sparkles, active: language === 'hinglish', action: () => setLanguage('hinglish') },
+    ],
+    [t, language, resolvedTheme, navigate, setLanguage, toggleTheme]
+  );
+
+  const filteredActions = useMemo(() => {
+    if (!query.trim()) return quickActions;
+    const q = query.toLowerCase().trim();
+    return quickActions.filter(
+      (a) =>
+        a.title.toLowerCase().includes(q) ||
+        a.category.toLowerCase().includes(q)
+    );
+  }, [quickActions, query]);
+
+  // Flat navigable list for arrow keys + Enter
+  const flatItems = useMemo(() => {
+    const items = [];
+    filteredActions.forEach((a) => items.push({ key: a.id, run: a.action }));
+    if (results) {
+      (results.projects || []).forEach((p) =>
+        items.push({ key: `proj_${p._id}`, run: () => navigate('/projects') })
+      );
+      (results.campaigns || []).forEach((c) =>
+        items.push({ key: `camp_${c._id}`, run: () => navigate(`/campaign-builder?id=${c._id}`) })
+      );
+      (results.articles || []).forEach((a) =>
+        items.push({ key: `art_${a._id}`, run: () => navigate('/article') })
+      );
+      (results.images || []).forEach((img) =>
+        items.push({ key: `img_${img._id}`, run: () => navigate('/image') })
+      );
+    }
+    return items;
+  }, [filteredActions, results, navigate]);
+
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
+      setTimeout(() => inputRef.current?.focus(), 40);
       setQuery('');
       setResults(null);
+      setActiveIndex(0);
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query, results]);
 
   useEffect(() => {
     if (!query.trim()) {
@@ -32,219 +113,265 @@ export const CommandPaletteModal = ({ isOpen, onClose }) => {
           setResults(res.results);
         }
       } catch {
-        // ignore
+        // ignore transient search errors
       } finally {
         setLoading(false);
       }
-    }, 250);
+    }, 240);
 
     return () => clearTimeout(timer);
   }, [query]);
 
-  // Quick Action Commands list matching Phase 6 Core Studio
-  const quickActions = [
-    { title: 'Article Generator', icon: '✍️', route: '/article', category: 'Flagship' },
-    { title: 'Blog Title Lab', icon: '💡', route: '/titles', category: 'Flagship' },
-    { title: 'FLUX Image Generator', icon: '🖼️', route: '/image', category: 'Flagship' },
-    { title: 'Social Content Pack', icon: '📱', route: '/social-pack', category: 'Flagship' },
-    { title: 'SEO Studio & Audit', icon: '🌐', route: '/seo-studio', category: 'Optimize' },
-    { title: 'Background Remover', icon: '✂️', route: '/background-remover', category: 'Optimize' },
-    { title: 'Projects Workspace', icon: '📁', route: '/projects', category: 'Library' },
-    { title: 'Creation History', icon: '🕒', route: '/history', category: 'Library' },
-    { title: 'Favorites & Saved', icon: '❤️', route: '/favorites', category: 'Library' },
-    { title: 'Brand Intelligence Kit', icon: '🎨', route: '/brand-kit', category: 'Brand' },
-  ];
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setActiveIndex((prev) => (flatItems.length ? (prev + 1) % flatItems.length : 0));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setActiveIndex((prev) =>
+          flatItems.length ? (prev - 1 + flatItems.length) % flatItems.length : 0
+        );
+      } else if (e.key === 'Enter' && flatItems[activeIndex]) {
+        e.preventDefault();
+        onClose();
+        flatItems[activeIndex].run();
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [isOpen, flatItems, activeIndex, onClose]);
 
-  const handleSelect = (route) => {
+  const execute = (fn) => {
     onClose();
-    navigate(route);
+    fn();
   };
 
-  if (!isOpen) return null;
+  let cursor = 0;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-950/70 backdrop-blur-md animate-fadeIn"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Command Palette"
-    >
-      <div
-        className="w-full max-w-2xl bg-slate-900/95 border border-indigo-500/30 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-xl animate-scaleUp"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Search Bar Input */}
-        <div className="flex items-center px-4 py-3.5 border-b border-slate-800 bg-slate-950/50">
-          <span className="text-xl text-indigo-400 mr-3">🔍</span>
-          <input
-            ref={inputRef}
-            type="text"
-            className="w-full bg-transparent text-slate-100 placeholder-slate-500 outline-none text-base font-medium"
-            placeholder="Search projects, campaigns, articles, visuals, or run actions... (ESC to close)"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-          <kbd className="hidden sm:inline-block px-2 py-0.5 text-xs text-slate-400 bg-slate-800 border border-slate-700 rounded-md font-mono">
-            ESC
-          </kbd>
-        </div>
-
-        {/* Search & Navigation Results Container */}
-        <div className="max-h-[60vh] overflow-y-auto p-3 space-y-4 custom-scrollbar">
-          {/* Quick Actions (when no search query) */}
-          {!query && (
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 px-3 py-1.5">
-                Quick Studio Actions
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-1">
-                {quickActions.map((action, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handleSelect(action.route)}
-                    className="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-left hover:bg-indigo-600/15 hover:border-indigo-500/30 border border-transparent transition-all group"
-                  >
-                    <span className="text-xl p-1.5 bg-slate-800/60 rounded-lg group-hover:scale-110 transition-transform">
-                      {action.icon}
-                    </span>
-                    <div>
-                      <p className="text-sm font-medium text-slate-200 group-hover:text-indigo-300">
-                        {action.title}
-                      </p>
-                      <p className="text-xs text-slate-500">{action.category}</p>
-                    </div>
-                  </button>
-                ))}
-              </div>
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          className="fixed inset-0 z-[80] flex items-start justify-center pt-[10vh] px-4 bg-[#11152B]/60 dark:bg-[#080B1A]/75 backdrop-blur-md"
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Command Palette"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: -12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-2xl rounded-3xl bg-white/92 dark:bg-[#141933]/92 border border-[#6955E8]/25 dark:border-[#C4B5FD]/25 shadow-[0_32px_80px_-20px_rgba(17,21,43,0.65)] overflow-hidden backdrop-blur-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Search Input */}
+            <div className="flex items-center px-5 py-4 border-b border-[#6955E8]/12 dark:border-[#C4B5FD]/15 bg-[#F4F1FF]/55 dark:bg-[#11152B]/55">
+              <Search className="w-5 h-5 text-[#6955E8] dark:text-[#67E8F9] mr-3 shrink-0" />
+              <input
+                ref={inputRef}
+                type="text"
+                className="w-full bg-transparent text-[#11152B] dark:text-white placeholder-[#76709C] dark:placeholder-[#8B8FB8] outline-none text-sm sm:text-base font-medium"
+                placeholder={t('cmdPlaceholder')}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              <kbd className="hidden sm:inline-block px-2 py-0.5 text-[11px] text-[#433D6B] dark:text-[#C4B5FD] bg-white dark:bg-[#1C2244] border border-[#6955E8]/20 dark:border-[#C4B5FD]/20 rounded-md font-mono shrink-0">
+                ESC
+              </kbd>
             </div>
-          )}
 
-          {/* Real Search Results */}
-          {query && (
-            <div className="space-y-4">
+            {/* Results & Quick Actions */}
+            <div className="max-h-[58vh] overflow-y-auto p-3 space-y-4 custom-scrollbar">
+              {filteredActions.length > 0 && (
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#76709C] dark:text-[#8B8FB8] px-3 py-1.5">
+                    {t('cmdQuickActions')}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-1">
+                    {filteredActions.map((action) => {
+                      const idx = cursor++;
+                      const isSelected = activeIndex === idx;
+                      const Icon = action.icon;
+                      return (
+                        <button
+                          key={action.id}
+                          onMouseEnter={() => setActiveIndex(idx)}
+                          onClick={() => execute(action.action)}
+                          className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left border transition-all ${
+                            isSelected
+                              ? 'bg-gradient-to-r from-[#6955E8]/14 to-[#DCE5FF]/45 dark:from-[#6955E8]/35 dark:to-[#27205C]/70 border-[#6955E8]/30 dark:border-[#C4B5FD]/35'
+                              : 'border-transparent hover:bg-[#F4F1FF] dark:hover:bg-[#1C2244]/70'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span
+                              className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                                isSelected
+                                  ? 'bg-gradient-to-br from-[#6955E8] to-[#27205C] text-white'
+                                  : 'bg-[#F4F1FF] dark:bg-[#1C2244] text-[#6955E8] dark:text-[#C4B5FD]'
+                              }`}
+                            >
+                              <Icon className="w-4 h-4" />
+                            </span>
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold text-[#11152B] dark:text-white truncate">
+                                {action.title}
+                              </p>
+                              <p className="text-[10px] text-[#76709C] dark:text-[#8B8FB8] truncate">
+                                {action.category}
+                              </p>
+                            </div>
+                          </div>
+                          {action.active ? (
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
+                              {t('active')}
+                            </span>
+                          ) : isSelected ? (
+                            <ArrowRight className="w-3.5 h-3.5 text-[#6955E8] dark:text-[#67E8F9] shrink-0" />
+                          ) : null}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {loading && (
-                <div className="py-6 text-center text-slate-400 text-sm animate-pulse">
-                  Searching CreateForge Intelligence...
+                <div className="py-5 text-center text-[#6955E8] dark:text-[#C4B5FD] text-xs font-semibold animate-pulse">
+                  {t('cmdSearching')}
                 </div>
               )}
 
               {!loading && results && (
-                <>
-                  {/* Campaigns */}
-                  {results.campaigns?.length > 0 && (
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-indigo-400 px-3 py-1">
-                        Campaigns ({results.campaigns.length})
-                      </p>
-                      {results.campaigns.map((c) => (
-                        <button
-                          key={c._id}
-                          onClick={() => handleSelect(`/campaign-builder?id=${c._id}`)}
-                          className="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-800/70 text-left"
-                        >
-                          <div className="flex items-center space-x-2.5">
-                            <span>🚀</span>
-                            <span className="text-sm font-medium text-slate-200">{c.title}</span>
-                          </div>
-                          <span className="text-xs text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-800/40">
-                            Health: {c.healthScore?.overall || 88}%
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Projects */}
+                <div className="space-y-3">
                   {results.projects?.length > 0 && (
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-indigo-400 px-3 py-1">
-                        Projects ({results.projects.length})
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#6955E8] dark:text-[#67E8F9] px-3 py-1">
+                        {t('toolProjects')} ({results.projects.length})
                       </p>
-                      {results.projects.map((p) => (
-                        <button
-                          key={p._id}
-                          onClick={() => handleSelect(`/projects`)}
-                          className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg hover:bg-slate-800/70 text-left"
-                        >
-                          <span>📁</span>
-                          <span className="text-sm font-medium text-slate-200">{p.name}</span>
-                          <span className="text-xs text-slate-500">({p.category})</span>
-                        </button>
-                      ))}
+                      {results.projects.map((p) => {
+                        const idx = cursor++;
+                        const isSelected = activeIndex === idx;
+                        return (
+                          <button
+                            key={p._id}
+                            onMouseEnter={() => setActiveIndex(idx)}
+                            onClick={() => execute(() => navigate('/projects'))}
+                            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-colors ${
+                              isSelected ? 'bg-[#6955E8]/15 dark:bg-[#6955E8]/35' : 'hover:bg-[#F4F1FF] dark:hover:bg-[#1C2244]'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <Folder className="w-4 h-4 text-[#6955E8] dark:text-[#C4B5FD] shrink-0" />
+                              <span className="text-xs font-semibold text-[#11152B] dark:text-white truncate">
+                                {p.name}
+                              </span>
+                            </div>
+                            <span className="text-[10px] text-[#76709C] dark:text-[#8B8FB8]">
+                              {p.category}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   )}
 
-                  {/* Articles */}
                   {results.articles?.length > 0 && (
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-indigo-400 px-3 py-1">
-                        Articles & Generations ({results.articles.length})
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#6955E8] dark:text-[#67E8F9] px-3 py-1">
+                        {t('filterArticles')} ({results.articles.length})
                       </p>
-                      {results.articles.map((a) => (
-                        <button
-                          key={a._id}
-                          onClick={() => handleSelect(`/article`)}
-                          className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg hover:bg-slate-800/70 text-left"
-                        >
-                          <span>✍️</span>
-                          <span className="text-sm font-medium text-slate-200 truncate">{a.title}</span>
-                        </button>
-                      ))}
+                      {results.articles.map((a) => {
+                        const idx = cursor++;
+                        const isSelected = activeIndex === idx;
+                        return (
+                          <button
+                            key={a._id}
+                            onMouseEnter={() => setActiveIndex(idx)}
+                            onClick={() => execute(() => navigate('/article'))}
+                            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left transition-colors ${
+                              isSelected ? 'bg-[#6955E8]/15 dark:bg-[#6955E8]/35' : 'hover:bg-[#F4F1FF] dark:hover:bg-[#1C2244]'
+                            }`}
+                          >
+                            <BookOpen className="w-4 h-4 text-[#6955E8] dark:text-[#C4B5FD] shrink-0" />
+                            <span className="text-xs font-semibold text-[#11152B] dark:text-white truncate">
+                              {a.title}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   )}
 
-                  {/* Images */}
                   {results.images?.length > 0 && (
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-indigo-400 px-3 py-1">
-                        Visuals & Images ({results.images.length})
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#6955E8] dark:text-[#67E8F9] px-3 py-1">
+                        {t('filterImages')} ({results.images.length})
                       </p>
-                      <div className="grid grid-cols-2 gap-2 mt-1">
-                        {results.images.map((img) => (
-                          <button
-                            key={img._id}
-                            onClick={() => handleSelect(`/image`)}
-                            className="flex items-center space-x-2.5 p-2 rounded-lg hover:bg-slate-800/70 border border-slate-800 text-left"
-                          >
-                            <img
-                              src={img.imageUrl || img.previewUrl}
-                              alt="thumbnail"
-                              className="w-10 h-10 object-cover rounded-md bg-slate-950"
-                            />
-                            <p className="text-xs text-slate-300 line-clamp-2">{img.prompt}</p>
-                          </button>
-                        ))}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+                        {results.images.map((img) => {
+                          const idx = cursor++;
+                          const isSelected = activeIndex === idx;
+                          return (
+                            <button
+                              key={img._id}
+                              onMouseEnter={() => setActiveIndex(idx)}
+                              onClick={() => execute(() => navigate('/image'))}
+                              className={`flex items-center gap-2.5 p-2 rounded-xl border text-left transition-colors ${
+                                isSelected
+                                  ? 'bg-[#6955E8]/15 border-[#6955E8]/30 dark:bg-[#6955E8]/30'
+                                  : 'border-[#6955E8]/12 dark:border-[#C4B5FD]/12 hover:bg-[#F4F1FF] dark:hover:bg-[#1C2244]'
+                              }`}
+                            >
+                              <img
+                                src={img.imageUrl || img.previewUrl}
+                                alt=""
+                                className="w-10 h-10 object-cover rounded-lg bg-[#11152B] shrink-0"
+                              />
+                              <p className="text-xs text-[#11152B] dark:text-[#F4F1FF] line-clamp-2">
+                                {img.prompt}
+                              </p>
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
                   )}
 
-                  {/* No Results */}
-                  {results.campaigns?.length === 0 &&
-                    results.projects?.length === 0 &&
-                    results.articles?.length === 0 &&
-                    results.images?.length === 0 && (
-                      <div className="py-8 text-center text-slate-400 text-sm">
-                        No matches found for "{query}". Try a different keyword or command.
+                  {filteredActions.length === 0 &&
+                    !results.campaigns?.length &&
+                    !results.projects?.length &&
+                    !results.articles?.length &&
+                    !results.images?.length && (
+                      <div className="py-8 text-center text-[#76709C] dark:text-[#C7C4E2] text-xs">
+                        {t('cmdNoResults')} &ldquo;{query}&rdquo;
                       </div>
                     )}
-                </>
+                </div>
               )}
             </div>
-          )}
-        </div>
 
-        {/* Footer Shortcut Helper */}
-        <div className="px-4 py-2.5 border-t border-slate-800 bg-slate-950/70 flex items-center justify-between text-xs text-slate-500">
-          <span>Navigate with mouse or keyboard</span>
-          <span className="flex items-center space-x-1">
-            <span>Shortcut:</span>
-            <kbd className="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-400 font-mono">
-              Ctrl+K
-            </kbd>
-          </span>
-        </div>
-      </div>
-    </div>
+            {/* Footer */}
+            <div className="px-5 py-2.5 border-t border-[#6955E8]/12 dark:border-[#C4B5FD]/15 bg-[#F4F1FF]/55 dark:bg-[#11152B]/65 flex items-center justify-between text-[11px] text-[#76709C] dark:text-[#8B8FB8]">
+              <span>{t('cmdKeyboardHint')}</span>
+              <kbd className="px-1.5 py-0.5 bg-white dark:bg-[#1C2244] border border-[#6955E8]/20 dark:border-[#C4B5FD]/20 rounded text-[#433D6B] dark:text-[#C4B5FD] font-mono">
+                Ctrl+K
+              </kbd>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

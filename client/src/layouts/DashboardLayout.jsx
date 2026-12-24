@@ -63,13 +63,7 @@ export const DashboardLayout = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex bg-[#F4F1FF] dark:bg-[#11152B] text-[#11152B] dark:text-[#F4F1FF] transition-colors relative overflow-x-clip">
-      {/* Soft ambient workspace lighting */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_55%_40%_at_85%_0%,rgba(105,85,232,0.11),transparent_65%),radial-gradient(ellipse_45%_35%_at_18%_100%,rgba(103,232,249,0.09),transparent_65%)] dark:bg-[radial-gradient(ellipse_55%_40%_at_85%_0%,rgba(105,85,232,0.22),transparent_65%),radial-gradient(ellipse_45%_35%_at_18%_100%,rgba(103,232,249,0.1),transparent_65%)]"
-      />
-
+    <div className="min-h-screen flex bg-transparent text-[#11152B] dark:text-[#F4F1FF] transition-colors relative overflow-x-clip">
       <CommandPaletteModal isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <Sidebar
         mobileOpen={mobileOpen}
