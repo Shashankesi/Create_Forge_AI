@@ -153,22 +153,28 @@ export const IllustrationFrame = ({
       : slot;
 
   const assetUrl = getIllustration(meta.key);
-  const ratioClass = aspectClass || meta.aspect || 'aspect-[16/10]';
+  const ratioClass = aspectClass || meta.aspect || 'aspect-[16/9]';
 
   return (
     <div
-      className={`relative w-full ${ratioClass} overflow-hidden rounded-3xl border border-[#6D5AE6]/20 dark:border-[#A78BFA]/25 bg-gradient-to-br from-[#F5F3FF] via-[#E0E7FF]/70 to-[#F5D0FE]/45 dark:from-[#171D3B] dark:via-[#1E234A] dark:to-[#312E81]/50 shadow-glass-light dark:shadow-glass-dark group ${className}`}
+      className={`relative w-full ${ratioClass} overflow-hidden rounded-3xl border border-[#6955E8]/20 dark:border-[#C4B5FD]/25 ring-1 ring-inset ring-white/40 dark:ring-white/10 bg-gradient-to-br from-[#F4F1FF] via-[#DCE5FF]/70 to-[#F5D0FE]/45 dark:from-[#171D3B] dark:via-[#1E234A] dark:to-[#27205C]/60 shadow-[0_22px_54px_-18px_rgba(39,32,92,0.28)] dark:shadow-[0_26px_64px_-20px_rgba(4,6,18,0.8)] group ${className}`}
     >
       {assetUrl ? (
-        <img
-          src={assetUrl}
-          alt={alt || meta.label}
-          loading={priority ? 'eager' : 'lazy'}
-          decoding="async"
-          className={`w-full h-full ${
-            objectFit === 'contain' ? 'object-contain p-3' : 'object-cover object-center'
-          } transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
-        />
+        <>
+          <img
+            src={assetUrl}
+            alt={alt || meta.label}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            className={`w-full h-full ${
+              objectFit === 'contain' ? 'object-contain p-3' : 'object-cover object-center'
+            } transition-transform duration-700 ease-out group-hover:scale-[1.025]`}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-3xl shadow-[inset_0_0_0_1px_rgba(255,255,255,0.22)] dark:shadow-[inset_0_0_40px_rgba(17,21,43,0.24)]"
+          />
+        </>
       ) : (
         <>
           <AtmosphericBackdrop variant={variant} />

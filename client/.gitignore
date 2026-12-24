@@ -14,3 +14,6 @@ build/
 # Local cache & logs
 .cache/
 *.log
+
+# Raw unoptimized source artwork (optimized copies live in src/assets/illustrations/)
+src/photos/

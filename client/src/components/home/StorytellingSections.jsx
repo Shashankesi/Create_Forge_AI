@@ -161,7 +161,7 @@ export const StorytellingSections = () => {
             </Reveal>
 
             {/* Floating Interactive Article & Title Preview Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:-mt-16 relative z-20 sm:px-4">
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:-mt-8 relative z-20 sm:px-4">
               {/* Article Draft Card */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}

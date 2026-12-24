@@ -159,10 +159,10 @@ export const RegisterPage = () => {
           <div className="relative z-10">
             <IllustrationFrame
               slot="create"
-              variant="desk"
+              alt="Sunlit cozy creative writing studio with floating pages and magic pen"
               compact
-              aspectClass="aspect-[16/10]"
-              className="rounded-2xl border-white/20"
+              aspectClass="aspect-[16/9]"
+              className="rounded-2xl border-white/25"
             />
             <FloatingElement
               amplitude={6}

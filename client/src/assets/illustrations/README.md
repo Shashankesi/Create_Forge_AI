@@ -1,19 +1,17 @@
 # CreateForge AI — Illustrations Directory
 
-Drop your original Ghibli-inspired / hand-painted illustrations here. The website automatically detects `.webp`, `.gif`, `.png`, `.avif`, `.jpg`, or `.jpeg` files using Vite's `import.meta.glob` — no code edits required.
+All 8 custom Ghibli-inspired illustrations are optimized to `1920×1080` (`16:9`) JPGs (~270–430 KB each) and auto-loaded via Vite's `import.meta.glob` inside `index.js`.
 
-| Filename | Where It Appears | Recommended Aspect |
+| Filename | Where It Appears | Aspect Ratio |
 | --- | --- | --- |
-| `hero-illustration.webp` | Landing page Hero showcase | `16:10` (e.g. `1600×1000`) |
-| `imagine-scene.webp` | Scroll Storytelling — Section A (Imagine) | `4:3` (e.g. `1200×900`) |
-| `creative-workspace.webp` | Scroll Storytelling — Section B (Create) | `4:3` (e.g. `1200×900`) |
-| `ai-visual-generation.webp` | Scroll Storytelling — Section C (Visualize) | `16:9` (e.g. `1600×900`) |
-| `creative-world.webp` | Scroll Storytelling — Section E (CreateForge Experience) | `16:7` (e.g. `1920×840`) |
-| `feature-article.webp` | Feature Card — AI Article Generator | `16:10` (e.g. `800×500`) |
-| `feature-image.webp` | Feature Card — AI Image Generator | `16:10` (e.g. `800×500`) |
-| `feature-background-remover.webp` | Feature Card & Refine Section — Background Remover | `16:10` (e.g. `800×500`) |
+| `hero-illustration.jpg` | Landing page Hero showcase | `16:9` |
+| `imagine-scene.jpg` | Scroll Storytelling — Section A (Imagine) | `16:9` |
+| `creative-workspace.jpg` | Scroll Storytelling — Section B (Create) & Register page | `16:9` |
+| `ai-visual-generation.jpg` | Scroll Storytelling — Section C (Visualize) | `16:9` |
+| `creative-world.jpg` | Scroll Storytelling — Section E (CreateForge Experience) & Sign-In page | `16:9` |
+| `feature-article.jpg` | Feature Card — AI Article Generator | `16:9` |
+| `feature-image.jpg` | Feature Card — AI Image Generator | `16:9` |
+| `feature-background-remover.jpg` | Feature Card & Refine Section — Background Remover | `16:9` |
 
-## Tips
-- Transparent PNG / WebP cutouts work cleanly in both Light and Dark mode.
-- Animated GIF or animated WebP assets are fully supported.
-- Keep `object-fit` friendly framing with key subjects centered so responsive crops never clip them.
+## Replacing Assets
+Drop any updated `.webp`, `.jpg`, `.png`, or `.gif` using the same base filename — Vite automatically detects and bundles it with zero code edits. Original high-resolution source PNGs remain preserved locally in `client/src/photos/`.

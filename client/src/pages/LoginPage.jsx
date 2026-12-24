@@ -133,11 +133,11 @@ export const LoginPage = () => {
           {/* Illustrated Creative-World Slot */}
           <div className="relative z-10">
             <IllustrationFrame
-              slot="imagine"
-              variant="horizon"
+              slot="world"
+              alt="Floating creative universe islands with art studio and library"
               compact
-              aspectClass="aspect-[16/10]"
-              className="rounded-2xl border-white/20"
+              aspectClass="aspect-[16/9]"
+              className="rounded-2xl border-white/25"
             />
             <FloatingElement
               amplitude={7}
